@@ -42,32 +42,36 @@ public class UpdateTemplateCommandHandler(
         {
             if (!field.Id.HasValue)
                 return null;
-            
-            TemplateFieldEntity? existingField = template.Fields.FirstOrDefault(x => x.Id == field.Id.Value);
-            if (existingField != null)
-            {
-                existingField.Name = field.Name;
-                existingField.FieldType = field.FieldType;
-                existingField.IsRequired = field.IsRequired;
-                existingField.Order = field.Order;
-                existingField.Settings = field.Settings;
-            }
-            else
-            {
-                template.Fields.Add(new TemplateFieldEntity
-                {
-                    Name = field.Name,
-                    FieldType = field.FieldType,
-                    IsRequired = field.IsRequired,
-                    Order = field.Order,
-                    Settings = field.Settings
-                });
-            }
+            HandleField(template, field);
         }
         
         await unitOfWork.SaveChangesAsync();
         
         return template;
+    }
+
+    private static void HandleField(TemplateEntity template, TemplateFieldToCreateOrUpdateDto field)
+    {
+        TemplateFieldEntity? existingField = template.Fields.FirstOrDefault(x => x.Id == field!.Id!.Value);
+        if (existingField != null)
+        {
+            existingField.Name = field.Name;
+            existingField.FieldType = field.FieldType;
+            existingField.IsRequired = field.IsRequired;
+            existingField.Order = field.Order;
+            existingField.Settings = field.Settings;
+        }
+        else
+        {
+            template.Fields.Add(new TemplateFieldEntity
+            {
+                Name = field.Name,
+                FieldType = field.FieldType,
+                IsRequired = field.IsRequired,
+                Order = field.Order,
+                Settings = field.Settings
+            });
+        }
     }
 }
 public class UpdateTemplateCommandValidator
