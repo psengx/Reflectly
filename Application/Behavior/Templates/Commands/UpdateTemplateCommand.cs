@@ -60,18 +60,16 @@ public class UpdateTemplateCommandHandler(
             existingField.IsRequired = field.IsRequired;
             existingField.Order = field.Order;
             existingField.Settings = field.Settings;
+            return;
         }
-        else
+        template.Fields.Add(new TemplateFieldEntity
         {
-            template.Fields.Add(new TemplateFieldEntity
-            {
-                Name = field.Name,
-                FieldType = field.FieldType,
-                IsRequired = field.IsRequired,
-                Order = field.Order,
-                Settings = field.Settings
-            });
-        }
+            Name = field.Name,
+            FieldType = field.FieldType,
+            IsRequired = field.IsRequired,
+            Order = field.Order,
+            Settings = field.Settings
+        });
     }
 }
 public class UpdateTemplateCommandValidator
