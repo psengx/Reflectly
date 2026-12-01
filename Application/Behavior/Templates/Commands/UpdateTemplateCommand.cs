@@ -40,17 +40,17 @@ public class UpdateTemplateCommandHandler(
 
         foreach (TemplateFieldToCreateOrUpdateDto field in request.Fields)
         {
-            if (field.Id.HasValue)
+            if (!field.Id.HasValue)
+                return null;
+            
+            TemplateFieldEntity? existingField = template.Fields.FirstOrDefault(x => x.Id == field.Id.Value);
+            if (existingField != null)
             {
-                TemplateFieldEntity existingField = template.Fields.FirstOrDefault(x => x.Id == field.Id.Value);
-                if (existingField != null)
-                {
-                    existingField.Name = field.Name;
-                    existingField.FieldType = field.FieldType;
-                    existingField.IsRequired = field.IsRequired;
-                    existingField.Order = field.Order;
-                    existingField.Settings = field.Settings;
-                }
+                existingField.Name = field.Name;
+                existingField.FieldType = field.FieldType;
+                existingField.IsRequired = field.IsRequired;
+                existingField.Order = field.Order;
+                existingField.Settings = field.Settings;
             }
             else
             {
