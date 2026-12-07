@@ -26,8 +26,12 @@ public class UpdateEntryCommandHandler(
 
         HashSet<Guid> fieldIds = fields.Select(f => f.Id).ToHashSet();
 
-        if (request.Answers.Keys.Any(id => !fieldIds.Contains(id)))
-            throw new ArgumentException("Неизвестное поле");
+        HashSet<Guid> unknownFieldIds = request.Answers.Keys
+            .Where(id => !fieldIds.Contains(id))
+            .ToHashSet();
+
+        if (unknownFieldIds.Any())
+            throw new ArgumentException($"Неизвестные поля: {string.Join(", ", unknownFieldIds)}");
 
         entry.Answers = JsonSerializer.Serialize(request.Answers);
 

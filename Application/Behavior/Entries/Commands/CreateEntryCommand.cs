@@ -45,7 +45,7 @@ public class CreateEntryCommandValidator : AbstractValidator<CreateEntryCommand>
     {
         RuleFor(x => x.TemplateId)
             .NotEmpty()
-            .WithMessage("Не указан шаблон");
+            .WithMessage("Не указан ID шаблона");
 
         RuleFor(x => x.Answers)
             .NotNull()
