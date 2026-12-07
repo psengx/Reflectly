@@ -7,4 +7,5 @@ public interface IEntryRepository
     Task<EntryEntity> CreateEntryAsync(EntryEntity entry);
     Task<List<EntryEntity>> GetAllEntriesAsync();
     Task<EntryEntity?> GetEntryByIdAsync(Guid id);
+    Task<bool> DeleteEntryAsync(EntryEntity entry);
 }

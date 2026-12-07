@@ -27,4 +27,10 @@ public class EntryRepository(ApplicationContext context) : IEntryRepository
             .Include(e => e.FieldDefinitionSnapshot)
             .FirstOrDefaultAsync(e => e.Id == id);
     }
+
+    public async Task<bool> DeleteEntryAsync(EntryEntity entry)
+    {
+        context.Entries.Remove(entry);
+        return await context.SaveChangesAsync() > 0;
+    }
 }
