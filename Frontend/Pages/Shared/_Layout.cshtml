@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+</head>
+<body>
+<div class="app-container">
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    <nav class="bottom-navigation">
+        <a asp-page="/Index"
+           class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Index" ? "active" : "")">
+            Главная
+        </a>
+
+        <a asp-page="/History/Index"
+           class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/History/Index" ? "active" : "")">
+            История
+        </a>
+
+        <a asp-page="/Templates/Index"
+           class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Templates/Index" ? "active" : "")">
+            Шаблоны
+        </a>
+    </nav>
+</div>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

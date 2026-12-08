@@ -1,0 +1,67 @@
+﻿@page
+@model Frontend.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Главная ~ Reflectly";
+}
+
+<div class="home-page">
+
+    <header class="page-header">
+        <h1>Главная ~ Reflectly</h1>
+    </header>
+
+    <section class="card create-entry-section">
+        <div>
+            <span class="badge">Привет, жертва терапии 😌</span>
+            <h2 style="margin-top: 16px;">Хочешь сделать запись?</h2>
+        </div>
+
+        <a asp-page="/Entries/Create" class="btn btn-primary">
+            + Новая запись
+        </a>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <h2>Недавние записи</h2>
+            <a asp-page="/History/Index" class="text-link">
+                Вся история →
+            </a>
+        </div>
+        @if (Model.Entries.Count == 0)
+        {
+            <div class="empty-state">
+                <div class="empty-state-icon">✦</div>
+                <h2>Пока здесь пусто</h2>
+                <p>Создай первую запись, чтобы начать вести наблюдения.</p>
+                <a asp-page="/Entries/Create" class="button button-primary">
+                    Создать запись
+                </a>
+            </div>
+        }
+        else
+        {
+            Model.Entries = Model.Entries.Take(3).ToList();
+            <div class="entry-list">
+                @foreach (var entry in Model.Entries.OrderByDescending(e => e.CreatedAt))
+                {
+                    <a asp-page="/Entries/Details"
+                       asp-route-id="@entry.Id"
+                       class="entry-card">
+                        <div class="entry-card-content">
+                            <h3>@entry.TemplateName</h3>
+
+                            <p>
+                                @entry.CreatedAt.ToLocalTime().ToString("HH:mm")
+                            </p>
+                        </div>
+
+                        <span class="entry-card-arrow">→</span>
+                    </a>
+                }
+            </div>
+        }
+    </section>
+
+</div>
