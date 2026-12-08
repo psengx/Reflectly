@@ -22,16 +22,22 @@ public class EntryController(IMediator mediator) : ControllerBase
             TemplateId = dto.TemplateId,
         };
         
-        EntryWithFieldNamesDto result = await mediator.Send(command);
+        EntryDto result = await mediator.Send(command);
         
         return result.Adapt<EntryDto>();
     }
 
     [HttpGet]
-    public async Task<List<EntryDto>> GetAllEntries()
+    public async Task<List<EntryDto>> GetAllEntries([FromQuery] EntryFiltersDto filters)
     {
-        GetAllEntriesQuery query = new();
-        List<EntryWithFieldNamesDto> result = await mediator.Send(query);
+        GetAllEntriesQuery query = new()
+        {
+            From =  filters.From, 
+            To = filters.To, 
+            TemplateId = filters.TemplateId, 
+            SortDescending = filters.SortDescending
+        };
+        List<EntryDto> result = await mediator.Send(query);
         return result.Adapt<List<EntryDto>>();
     }
 
@@ -39,7 +45,7 @@ public class EntryController(IMediator mediator) : ControllerBase
     public async Task<ActionResult<EntryDto>> GetEntryById([FromRoute] Guid id)
     {
         GetEntryByIdQuery query = new() { Id = id };
-        EntryWithFieldNamesDto? result = await mediator.Send(query);
+        EntryDto? result = await mediator.Send(query);
         return result == null ? NotFound() : result.Adapt<EntryDto>();
     }
 
@@ -51,7 +57,7 @@ public class EntryController(IMediator mediator) : ControllerBase
             Id = id,
             Answers = answers,
         };
-        EntryWithFieldNamesDto? result = await mediator.Send(command);
+        EntryDto? result = await mediator.Send(command);
         return result == null ? NotFound() : result.Adapt<EntryDto>();
     }
 
