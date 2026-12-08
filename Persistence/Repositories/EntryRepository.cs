@@ -46,10 +46,10 @@ public class EntryRepository(ApplicationContext context) : IEntryRepository
     public EntryDto TransformEntityToDto(EntryEntity entry)
     {
         Dictionary<Guid, string> answers = JsonSerializer.Deserialize<Dictionary<Guid, string>>(
-            entry.Answers, JsonOptions()) ?? new();
+            entry.Answers, JsonOptions()) ?? [];
 
         List<FieldSnapshotDto> fields = JsonSerializer.Deserialize<List<FieldSnapshotDto>>(
-            entry.FieldDefinitionSnapshot, JsonOptions()) ?? new();
+            entry.FieldDefinitionSnapshot, JsonOptions()) ?? [];
 
         return new EntryDto
         {
