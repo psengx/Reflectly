@@ -51,17 +51,7 @@ public class EntryRepository(ApplicationContext context) : IEntryRepository
         List<FieldSnapshotDto> fields = JsonSerializer.Deserialize<List<FieldSnapshotDto>>(
             entry.FieldDefinitionSnapshot, JsonOptions()) ?? new();
 
-        Dictionary<Guid, string> fieldsById = fields.ToDictionary(
-            field => field.Id,
-            field => field.Name
-        );
-        Dictionary<string, string> answersByName = answers
-            .Where(answer => fieldsById.ContainsKey(answer.Key))
-            .ToDictionary(
-                answer => fieldsById[answer.Key],
-                answer => answer.Value
-            );
-        return new EntryDto()
+        return new EntryDto
         {
             TemplateName = entry.Template.Name,
             CreatedAt = entry.CreatedAt,
