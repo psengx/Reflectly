@@ -13,6 +13,6 @@ public class GetAllEntriesQueryHandler(IEntryRepository entryRepository) : IRequ
     public async Task<List<EntryWithFieldNamesDto>> Handle(GetAllEntriesQuery request, CancellationToken cancellationToken)
     {
         List<EntryEntity> entries = await entryRepository.GetAllEntriesAsync();
-        return entries.Select(entry => entryRepository.TransformFieldIdsToNames(entry)).ToList();
+        return entries.OrderBy(e => e.CreatedAt).Select(entry => entryRepository.TransformFieldIdsToNames(entry)).ToList();
     }
 }
