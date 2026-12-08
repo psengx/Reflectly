@@ -25,4 +25,10 @@ public class IndexModel(TemplateService templateService) : PageModel
 
         return RedirectToPage();
     }
+    public async Task<IActionResult> OnPostUnarchiveAsync(Guid id)
+    {
+        await templateService.UnarchiveAsync(id);
+
+        return RedirectToPage();
+    }
 }

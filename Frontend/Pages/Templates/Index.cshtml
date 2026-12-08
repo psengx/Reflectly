@@ -66,6 +66,16 @@ else
                             </button>
                         </form>
                     }
+                    else
+                    {
+                        <form method="post"
+                              asp-page-handler="Unarchive"
+                              asp-route-id="@template.Id">
+                            <button type="submit" class="btn btn-ghost">
+                                Разархивировать
+                            </button>
+                        </form>
+                    }
                 </div>
             </article>
         }

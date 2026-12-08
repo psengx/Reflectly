@@ -68,4 +68,17 @@ public class TemplateService(IHttpClientFactory httpClientFactory)
 
         return true;
     }
+    public async Task<bool> UnarchiveAsync(Guid id)
+    {
+        var response = await _httpClient.PutAsync(
+            $"api/Template/{id}/unarchive",
+            null);
+
+        if (response.StatusCode == HttpStatusCode.NotFound)
+            return false;
+
+        response.EnsureSuccessStatusCode();
+
+        return true;
+    }
 }
