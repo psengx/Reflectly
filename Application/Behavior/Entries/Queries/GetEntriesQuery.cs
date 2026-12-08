@@ -1,16 +1,18 @@
-using Application.Behavior.Templates.Queries;
+using System.Text.Json;
+using Application.DTO;
 using Application.Interfaces.Repositories;
 using Domain.Entities;
 using MediatR;
 
 namespace Application.Behavior.Entries.Queries;
 
-public class GetAllEntriesQuery : IRequest<List<EntryEntity>>;
+public class GetAllEntriesQuery : IRequest<List<EntryWithFieldNamesDto>>;
 
-public class GetAllEntriesQueryHandler(IEntryRepository entryRepository) : IRequestHandler<GetAllEntriesQuery, List<EntryEntity>>
+public class GetAllEntriesQueryHandler(IEntryRepository entryRepository) : IRequestHandler<GetAllEntriesQuery, List<EntryWithFieldNamesDto>>
 {
-    public async Task<List<EntryEntity>> Handle(GetAllEntriesQuery request, CancellationToken cancellationToken)
+    public async Task<List<EntryWithFieldNamesDto>> Handle(GetAllEntriesQuery request, CancellationToken cancellationToken)
     {
-        return await entryRepository.GetAllEntriesAsync();
+        List<EntryEntity> entries = await entryRepository.GetAllEntriesAsync();
+        return entries.Select(entry => entryRepository.TransformFieldIdsToNames(entry)).ToList();
     }
 }

@@ -1,5 +1,6 @@
 using Application.Behavior.Entries.Commands;
 using Application.Behavior.Entries.Queries;
+using Application.DTO;
 using Domain.Entities;
 using Mapster;
 using MediatR;
@@ -21,7 +22,7 @@ public class EntryController(IMediator mediator) : ControllerBase
             TemplateId = dto.TemplateId,
         };
         
-        EntryEntity result = await mediator.Send(command);
+        EntryWithFieldNamesDto result = await mediator.Send(command);
         
         return result.Adapt<EntryDto>();
     }
@@ -30,7 +31,7 @@ public class EntryController(IMediator mediator) : ControllerBase
     public async Task<List<EntryDto>> GetAllEntries()
     {
         GetAllEntriesQuery query = new();
-        List<EntryEntity> result = await mediator.Send(query);
+        List<EntryWithFieldNamesDto> result = await mediator.Send(query);
         return result.Adapt<List<EntryDto>>();
     }
 
@@ -38,7 +39,7 @@ public class EntryController(IMediator mediator) : ControllerBase
     public async Task<ActionResult<EntryDto>> GetEntryById([FromRoute] Guid id)
     {
         GetEntryByIdQuery query = new() { Id = id };
-        EntryEntity? result = await mediator.Send(query);
+        EntryWithFieldNamesDto? result = await mediator.Send(query);
         return result == null ? NotFound() : result.Adapt<EntryDto>();
     }
 
@@ -50,7 +51,7 @@ public class EntryController(IMediator mediator) : ControllerBase
             Id = id,
             Answers = answers,
         };
-        EntryEntity? result = await mediator.Send(command);
+        EntryWithFieldNamesDto? result = await mediator.Send(command);
         return result == null ? NotFound() : result.Adapt<EntryDto>();
     }
 
