@@ -15,6 +15,7 @@ public static class ServiceExtension
         );
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<ITemplateRepository, TemplateRepository>();
+        services.AddScoped<IEntryRepository, EntryRepository>();
         return services;
     }
 
