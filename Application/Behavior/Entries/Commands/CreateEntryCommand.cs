@@ -32,7 +32,7 @@ public class CreateEntryCommandHandler(
             Id = Guid.NewGuid(),
             Template = template,
             CreatedAt = DateTime.UtcNow,
-            Answers = JsonSerializer.Serialize(request.Answers, JsonOptions),
+            Answers = JsonSerializer.Serialize(request.Answers, entryRepository.JsonOptions()),
             FieldDefinitionSnapshot = MakeFieldDefinitionSnapshot(template)
         };
         
@@ -59,6 +59,8 @@ public class CreateEntryCommandHandler(
         }).ToList();
 
         return JsonSerializer.Serialize(fields, JsonOptions);
+        
+        return JsonSerializer.Serialize(fields, entryRepository.JsonOptions());
     }
 }
 

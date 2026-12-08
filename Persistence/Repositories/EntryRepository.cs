@@ -27,4 +27,12 @@ public class EntryRepository(ApplicationContext context) : IEntryRepository
         context.Entries.Remove(entry);
         return await context.SaveChangesAsync() > 0;
     }
+
+    public JsonSerializerOptions JsonOptions()
+    {
+        return new()
+        {
+            Encoder = JavaScriptEncoder.Create(UnicodeRanges.BasicLatin, UnicodeRanges.Cyrillic)
+        };
+    }
 }

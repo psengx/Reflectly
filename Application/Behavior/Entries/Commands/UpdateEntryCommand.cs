@@ -25,6 +25,8 @@ public class UpdateEntryCommandHandler(
             return null;
         
         List<TemplateFieldEntity> fields = JsonSerializer.Deserialize<List<TemplateFieldEntity>>(entry.FieldDefinitionSnapshot);
+        List<TemplateFieldEntity> fields = JsonSerializer.Deserialize<List<TemplateFieldEntity>>(
+            entry.FieldDefinitionSnapshot, entryRepository.JsonOptions());
 
         HashSet<Guid> fieldIds = fields.Select(f => f.Id).ToHashSet();
 
@@ -35,7 +37,7 @@ public class UpdateEntryCommandHandler(
         if (unknownFieldIds.Any())
             throw new ArgumentException($"Неизвестные поля: {string.Join(", ", unknownFieldIds)}");
 
-        entry.Answers = JsonSerializer.Serialize(request.Answers, JsonOptions);
+        entry.Answers = JsonSerializer.Serialize(request.Answers, entryRepository.JsonOptions());
 
         await unitOfWork.SaveChangesAsync();
         return entry;
