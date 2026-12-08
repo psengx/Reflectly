@@ -14,18 +14,12 @@ public class EntryRepository(ApplicationContext context) : IEntryRepository
 
     public async Task<List<EntryEntity>> GetAllEntriesAsync()
     {
-        return await context.Entries
-            .Include(e => e.Answers)
-            .Include(e => e.FieldDefinitionSnapshot)
-            .ToListAsync();
+        return await context.Entries.ToListAsync();
     }
 
     public async Task<EntryEntity?> GetEntryByIdAsync(Guid id)
     {
-        return await context.Entries
-            .Include(e => e.Answers)
-            .Include(e => e.FieldDefinitionSnapshot)
-            .FirstOrDefaultAsync(e => e.Id == id);
+        return await context.Entries.FirstOrDefaultAsync(e => e.Id == id);
     }
 
     public async Task<bool> DeleteEntryAsync(EntryEntity entry)
