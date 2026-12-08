@@ -9,7 +9,7 @@ using MediatR;
 
 namespace Application.Behavior.Entries.Commands;
 
-public class UpdateEntryCommand : IRequest<EntryWithFieldNamesDto?>
+public class UpdateEntryCommand : IRequest<EntryDto?>
 {
     public Guid Id { get; set; }
     public Dictionary<Guid, string> Answers { get; set; }
@@ -17,9 +17,9 @@ public class UpdateEntryCommand : IRequest<EntryWithFieldNamesDto?>
 
 public class UpdateEntryCommandHandler(
     IEntryRepository entryRepository,
-    IUnitOfWork unitOfWork) : IRequestHandler<UpdateEntryCommand, EntryWithFieldNamesDto?>
+    IUnitOfWork unitOfWork) : IRequestHandler<UpdateEntryCommand, EntryDto?>
 {
-    public async Task<EntryWithFieldNamesDto?> Handle(UpdateEntryCommand request, CancellationToken cancellationToken)
+    public async Task<EntryDto?> Handle(UpdateEntryCommand request, CancellationToken cancellationToken)
     {
         EntryEntity? entry = await entryRepository.GetEntryByIdAsync(request.Id);
         if (entry == null)
@@ -40,7 +40,7 @@ public class UpdateEntryCommandHandler(
         entry.Answers = JsonSerializer.Serialize(request.Answers, entryRepository.JsonOptions());
 
         await unitOfWork.SaveChangesAsync();
-        return entryRepository.TransformFieldIdsToNames(entry);
+        return entryRepository.TransformEntityToDto(entry);
     }
 }
 

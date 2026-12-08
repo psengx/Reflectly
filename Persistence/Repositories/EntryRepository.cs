@@ -43,7 +43,7 @@ public class EntryRepository(ApplicationContext context) : IEntryRepository
             Encoder = JavaScriptEncoder.Create(UnicodeRanges.BasicLatin, UnicodeRanges.Cyrillic)
         };
     }
-    public EntryWithFieldNamesDto TransformFieldIdsToNames(EntryEntity entry)
+    public EntryDto TransformEntityToDto(EntryEntity entry)
     {
         Dictionary<Guid, string> answers = JsonSerializer.Deserialize<Dictionary<Guid, string>>(
             entry.Answers, JsonOptions()) ?? new();
@@ -61,9 +61,10 @@ public class EntryRepository(ApplicationContext context) : IEntryRepository
                 answer => fieldsById[answer.Key],
                 answer => answer.Value
             );
-        return new EntryWithFieldNamesDto()
+        return new EntryDto()
         {
             TemplateName = entry.Template.Name,
+            CreatedAt = entry.CreatedAt,
             Answers = answersByName
         };
     }
