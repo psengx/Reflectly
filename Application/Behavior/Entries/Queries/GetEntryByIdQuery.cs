@@ -17,7 +17,7 @@ public class GetEntryByIdQueryHandler(IEntryRepository entryRepository)
     public async Task<EntryWithFieldNamesDto?> Handle(GetEntryByIdQuery query, CancellationToken cancellationToken)
     {
         EntryEntity? entry = await entryRepository.GetEntryByIdAsync(query.Id);
-        if (entry is null)
+        if (entry == null)
             return null;
 
         return entryRepository.TransformFieldIdsToNames(entry);
