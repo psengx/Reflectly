@@ -1,19 +1,25 @@
+using System.Text.Json;
+using Application.DTO;
 using Application.Interfaces.Repositories;
 using Domain.Entities;
 using MediatR;
 
 namespace Application.Behavior.Entries.Queries;
 
-public class GetEntryByIdQuery : IRequest<EntryEntity?>
+public class GetEntryByIdQuery : IRequest<EntryWithFieldNamesDto?>
 {
     public Guid Id { get; set; }
 }
 
 public class GetEntryByIdQueryHandler(IEntryRepository entryRepository)
-    : IRequestHandler<GetEntryByIdQuery, EntryEntity?>
+    : IRequestHandler<GetEntryByIdQuery, EntryWithFieldNamesDto?>
 {
-    public async Task<EntryEntity?> Handle(GetEntryByIdQuery query, CancellationToken cancellationToken)
+    public async Task<EntryWithFieldNamesDto?> Handle(GetEntryByIdQuery query, CancellationToken cancellationToken)
     {
-        return await entryRepository.GetEntryByIdAsync(query.Id);
+        EntryEntity? entry = await entryRepository.GetEntryByIdAsync(query.Id);
+        if (entry == null)
+            return null;
+
+        return entryRepository.TransformFieldIdsToNames(entry);
     }
 }
