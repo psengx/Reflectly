@@ -1,6 +1,4 @@
-
 /* Buttons */
-
 .btn {
     display: inline-flex;
     align-items: center;
@@ -19,49 +17,43 @@
 
     transition: var(--transition);
 }
-
 .btn-primary {
     color: var(--base);
     background: var(--accent);
 }
-
 .btn-primary:hover {
     background: var(--accent-hover);
 }
-
 .btn-secondary {
     color: var(--text);
     background: var(--surface);
 }
-
 .btn-secondary:hover {
     background: var(--surface-hover);
 }
-
 .btn-ghost {
     color: var(--subtext);
     background: transparent;
 }
-
 .btn-ghost:hover {
     color: var(--accent);
     background: var(--accent-soft);
 }
-
 .btn-danger {
     color: var(--danger);
-    background: rgba(243, 139, 168, 0.1);
+    background: var(--surface);
+}
+.btn-danger:hover {
+    background: var(--surface-hover);
 }
 
 /* Cards */
-
 .card {
     padding: 24px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
 }
-
 .card-header {
     display: flex;
     align-items: center;
@@ -69,27 +61,23 @@
     gap: 16px;
     margin-bottom: 20px;
 }
-
 .card-header h2,
 .card-header h3 {
     margin: 0;
 }
 
 /* Form controls */
-
 .form-group {
     display: flex;
     flex-direction: column;
     gap: 8px;
     margin-bottom: 20px;
 }
-
 .form-label {
     color: var(--text);
     font-size: 14px;
     font-weight: 500;
 }
-
 .form-control {
     width: 100%;
     min-height: 46px;
@@ -104,34 +92,28 @@
 
     transition: var(--transition);
 }
-
 .form-control:focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--accent-soft);
 }
-
 .form-control::placeholder {
-    color: var(--muted);
+    color: var(--subtext);
 }
-
 textarea.form-control {
     min-height: 120px;
     resize: vertical;
 }
 
 /* Links */
-
 .text-link {
     color: var(--accent);
     transition: var(--transition);
 }
-
 .text-link:hover {
     color: var(--accent-hover);
 }
 
 /* Badges */
-
 .badge {
     display: inline-flex;
     align-items: center;
@@ -145,66 +127,23 @@ textarea.form-control {
     font-weight: 500;
 }
 
-/* Empty states */
-
-.empty-state {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    min-height: 180px;
-    padding: 32px;
-
-    text-align: center;
-    background: var(--surface);
-    border: 1px dashed var(--muted);
-    border-radius: var(--radius-lg);
-}
-
-.empty-state h3 {
-    margin-bottom: 8px;
-}
-
-.empty-state p {
-    margin-bottom: 0;
-    color: var(--muted);
-}
-
 /* Entry cards */
-
-.entry-card {
-    padding: 20px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    transition: var(--transition);
-}
-
-.entry-card:hover {
-    border-color: rgba(203, 166, 247, 0.3);
-}
-
 .entry-card-title {
     margin-bottom: 6px;
     font-weight: 600;
 }
-
 .entry-card-meta {
-    color: var(--muted);
+    color: var(--subtext);
     font-size: 13px;
 }
 
 /* Section helpers */
-
 .section {
     margin-top: 36px;
 }
-
 .section-title {
     margin-bottom: 18px;
 }
-
 .section-header {
     display: flex;
     align-items: center;
@@ -212,17 +151,14 @@ textarea.form-control {
     gap: 16px;
     margin-bottom: 18px;
 }
-
 .section-header h2 {
     margin: 0;
 }
-
 .stack {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
-
 .row-between {
     display: flex;
     align-items: center;
@@ -242,13 +178,6 @@ textarea.form-control {
     .row-between {
         flex-wrap: wrap;
     }
-}
-.page-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 32px;
 }
 
 .page-header h1 {
@@ -308,20 +237,6 @@ textarea.form-control {
     margin: 0;
 }
 
-.btn-secondary {
-    background: var(--surface);
-    color: var(--text);
-}
-
-.btn-danger {
-    background: var(--surface);
-    color: #f38ba8;
-}
-
-.btn-danger:hover {
-    background: #454052;
-}
-
 @media (max-width: 600px) {
     .page-header {
         align-items: flex-start;
@@ -340,7 +255,7 @@ textarea.form-control {
 .template-status.archived {
     display: inline-block;
     padding: 4px 10px 4px 0px;
-    background: #313244;
+    background: var(--surface);
     color: var(--danger);
 }
 
@@ -359,7 +274,7 @@ textarea.form-control {
 }
 
 .page-description {
-    color: var(--text-muted);
+    color: var(--subtext);
     margin: 0;
 }
 
@@ -392,7 +307,7 @@ textarea.form-control {
 
 .button-primary {
     background: var(--accent);
-    color: #1e1e2e;
+    color: var(--base);
 }
 
 .button-secondary {
@@ -421,7 +336,7 @@ textarea.form-control {
 }
 
 .filter-field label {
-    color: var(--text-muted);
+    color: var(--subtext);
     font-size: 13px;
 }
 
@@ -460,7 +375,7 @@ textarea.form-control {
 
 .history-day-title {
     margin: 0 0 12px;
-    color: var(--text-muted);
+    color: var(--subtext);
     font-size: 14px;
     font-weight: 600;
 }
@@ -498,7 +413,7 @@ textarea.form-control {
 
 .entry-card p {
     margin: 0;
-    color: var(--text-muted);
+    color: var(--subtext);
     font-size: 13px;
 }
 
@@ -527,7 +442,7 @@ textarea.form-control {
 }
 
 .empty-state p {
-    color: var(--text-muted);
+    color: var(--subtext);
 }
 
 .empty-state-icon {
@@ -572,7 +487,7 @@ textarea.form-control {
 
 .template-choice p {
     margin: 0;
-    color: var(--text-muted);
+    color: var(--subtext);
     font-size: 13px;
 }
 
@@ -598,7 +513,7 @@ textarea.form-control {
 }
 
 .entry-form-label {
-    color: var(--text-muted);
+    color: var(--subtext);
     font-size: 12px;
 }
 
@@ -623,7 +538,7 @@ textarea.form-control {
 }
 
 .required-mark {
-    color: var(--red, #f38ba8);
+    color: var(--danger, var(--danger));
 }
 
 .form-control {
@@ -653,7 +568,7 @@ textarea.form-control {
 
 .field-hint {
     margin: 0;
-    color: var(--text-muted);
+    color: var(--subtext);
     font-size: 13px;
 }
 
@@ -681,12 +596,12 @@ textarea.form-control {
 
 .validation-summary,
 .form-error {
-    color: #f38ba8;
+    color: var(--danger);
     font-size: 13px;
 }
 
 .field-validation-error {
-    color: #f38ba8;
+    color: var(--danger);
     font-size: 12px;
 }
 
@@ -737,7 +652,7 @@ textarea.form-control {
 
 .entry-detail-field h3 {
     margin: 0 0 12px;
-    color: var(--muted);
+    color: var(--subtext);
     font-size: 14px;
     font-weight: 500;
 }
@@ -807,4 +722,66 @@ textarea.form-control {
     .entry-details-actions form button {
         width: 100%;
     }
+}
+.checklist-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.checklist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border-radius: 10px;
+}
+
+.checklist-item input {
+    accent-color: var(--accent);
+    flex-shrink: 0;
+}
+
+.checklist-item span {
+    flex: 1;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.checklist-item-done {
+    color: var(--subtext) !important;
+    text-decoration: line-through;
+}
+
+.checklist-remove {
+    border: none;
+    background: transparent;
+    color: var(--subtext);
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.checklist-remove:hover {
+    color: var(--text);
+}
+
+.checklist-add {
+    display: flex;
+    gap: 8px;
+}
+
+.checklist-add input {
+    flex: 1;
+    min-width: 0;
+}
+
+.checklist-details {
+    white-space: pre-line;
 }

@@ -75,12 +75,37 @@ public class DetailsModel(EntryService entryService) : PageModel
     {
         try
         {
-            List<string>? values = JsonSerializer.Deserialize<List<string>>(answer);
+            using JsonDocument document = JsonDocument.Parse(answer);
 
-            if (values == null || values.Count == 0)
-                return "—";
+            if (document.RootElement.ValueKind != JsonValueKind.Array)
+                return answer;
 
-            return string.Join(", ", values);
+            List<string> items = [];
+
+            foreach (JsonElement item in document.RootElement.EnumerateArray())
+            {
+                if (item.ValueKind == JsonValueKind.String)
+                {
+                    items.Add($"☐ {item.GetString()}");
+                    continue;
+                }
+
+                if (item.ValueKind != JsonValueKind.Object)
+                    continue;
+
+                string text = item.TryGetProperty("text", out var textElement)
+                    ? textElement.GetString() ?? ""
+                    : "";
+
+                bool done = item.TryGetProperty("done", out var doneElement)
+                            && doneElement.GetBoolean();
+
+                items.Add($"{(done ? "☑" : "☐")} {text}");
+            }
+
+            return items.Count == 0
+                ? "—"
+                : string.Join("\n", items);
         }
         catch (JsonException)
         {

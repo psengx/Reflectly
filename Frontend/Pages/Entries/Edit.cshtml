@@ -37,10 +37,7 @@
             var inputId = $"answer-{fieldId}";
             var answer = Model.Answers.GetValueOrDefault(fieldId) ?? "";
 
-            var options = (ModelState.IsValid
-                    ? field
-                    : field)
-                .Name; // Название поля берётся из снимка записи.
+            var options = Model.GetSelectOptions(field.Settings);
 
             var fieldSettings = Model.Entry.Fields
                 .First(f => f.Id == fieldId);
@@ -65,12 +62,25 @@
                         break;
 
                     case 1:
-                        <div class="checklist-options"
-                             data-checklist
+                        <div class="checklist-options" data-checklist
                              data-target="@inputId">
-                            <p class="field-hint">
-                                Выбранные ранее пункты будут сохранены.
-                            </p>
+
+                            <div class="checklist-list" data-checklist-list></div>
+
+                            <div class="checklist-add">
+                                <input type="text"
+                                       class="form-control"
+                                       placeholder="Новая задача..."
+                                       data-checklist-input />
+
+                                <button type="button"
+                                        class="button button-secondary"
+                                        data-checklist-add>
+                                    +
+                                </button>
+                            </div>
+
+                            <span class="field-hint" data-checklist-counter></span>
 
                             <input type="hidden"
                                    id="@inputId"
@@ -104,12 +114,21 @@
                         break;
 
                     case 4:
-                        <input type="text"
-                               id="@inputId"
-                               name="Answers[@fieldId]"
-                               class="form-control"
-                               value="@answer"
-                               placeholder="Сохранённый вариант выбора" />
+                        <select id="@inputId"
+                                name="Answers[@fieldId]"
+                                class="form-control"
+                                required="@field.IsRequired">
+
+                            <option value="">Выбери вариант</option>
+
+                            @foreach (var option in options)
+                            {
+                                <option value="@option"
+                                        selected="@(answer == option)">
+                                    @option
+                                </option>
+                            }
+                        </select>
                         break;
 
                     default:

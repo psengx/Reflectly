@@ -71,9 +71,7 @@ else
             var inputId = $"answer-{fieldId}";
             var answer = Model.Answers.GetValueOrDefault(fieldId) ?? "";
 
-            var options = (field.Settings ?? string.Empty)
-                .Split('\n', StringSplitOptions.RemoveEmptyEntries |
-                            StringSplitOptions.TrimEntries);
+            var options = Model.GetSelectOptions(field.Settings);
 
             <div class="entry-field">
                 <label class="entry-field-label" for="@inputId">
@@ -96,25 +94,25 @@ else
                         break;
 
                     case 1:
-                        <div class="checklist-options"
-                             data-checklist
+                        <div class="checklist-options" data-checklist
                              data-target="@inputId">
-                            @foreach (var option in options)
-                            {
-                                <label class="checklist-option">
-                                    <input type="checkbox"
-                                           value="@option"
-                                           data-checklist-item />
-                                    <span>@option</span>
-                                </label>
-                            }
 
-                            @if (options.Length == 0)
-                            {
-                                <p class="field-hint">
-                                    Для этого поля пока не заданы варианты.
-                                </p>
-                            }
+                            <div class="checklist-list" data-checklist-list></div>
+
+                            <div class="checklist-add">
+                                <input type="text"
+                                       class="form-control"
+                                       placeholder="Новая задача..."
+                                       data-checklist-input />
+
+                                <button type="button"
+                                        class="button button-secondary"
+                                        data-checklist-add>
+                                    +
+                                </button>
+                            </div>
+
+                            <span class="field-hint" data-checklist-counter></span>
 
                             <input type="hidden"
                                    id="@inputId"

@@ -1,8 +1,10 @@
+
 document.addEventListener("DOMContentLoaded", () => {
     const container = document.getElementById("fields-container");
     const addButton = document.getElementById("add-field");
+    const form = container?.closest("form");
 
-    if (!container || !addButton) return;
+    if (!container || !addButton || !form) return;
 
     function updateIndexes() {
         const fields = container.querySelectorAll(".field-editor");
@@ -20,11 +22,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
             });
 
-            const orderInput = field.querySelector(
-                'input[name$=".Order"]'
-            );
+            const orderInput = field.querySelector('input[name$=".Order"]');
 
-            if (orderInput) orderInput.value = index;
+            if (orderInput) orderInput.value = index + 1;
         });
     }
 
@@ -32,7 +32,41 @@ document.addEventListener("DOMContentLoaded", () => {
         const select = field.querySelector(".field-type");
         const settings = field.querySelector(".settings-group");
 
-        settings.hidden = select.value !== "4";
+        if (select && settings) {
+            settings.hidden = select.value !== "4";
+        }
+    }
+
+    function decodeSettings() {
+        container.querySelectorAll(".field-settings").forEach(textarea => {
+            if (!textarea.value.trim()) return;
+
+            try {
+                const settings = JSON.parse(textarea.value);
+
+                if (Array.isArray(settings.options)) {
+                    textarea.value = settings.options.join("\n");
+                }
+            } catch {
+                // Поддерживаем старые настройки в формате строк.
+            }
+        });
+    }
+
+    function encodeSettings() {
+        container.querySelectorAll(".field-editor").forEach(field => {
+            const type = field.querySelector(".field-type")?.value;
+            const textarea = field.querySelector(".field-settings");
+
+            if (!textarea || type !== "4") return;
+
+            const options = textarea.value
+                .split("\n")
+                .map(option => option.trim())
+                .filter(option => option.length > 0);
+
+            textarea.value = JSON.stringify({ options });
+        });
     }
 
     function createField() {
@@ -89,6 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         container.appendChild(field);
+
         updateIndexes();
         updateSettings(field);
     }
@@ -98,9 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
     container.addEventListener("click", event => {
         if (!event.target.classList.contains("remove-field")) return;
 
-        const fields = container.querySelectorAll(".field-editor");
-
-        if (fields.length <= 1) {
+        if (container.querySelectorAll(".field-editor").length <= 1) {
             alert("В шаблоне должно остаться хотя бы одно поле.");
             return;
         }
@@ -117,5 +150,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     container.querySelectorAll(".field-editor").forEach(updateSettings);
 
+    decodeSettings();
     updateIndexes();
+
+    form.addEventListener("submit", () => {
+        updateIndexes();
+        encodeSettings();
+    });
 });

@@ -118,4 +118,27 @@ public class CreateModel(
             }
         }
     }
+    public List<string> GetSelectOptions(string? settings)
+    {
+        if (string.IsNullOrWhiteSpace(settings))
+            return [];
+
+        try
+        {
+            using JsonDocument document = JsonDocument.Parse(settings);
+
+            if (!document.RootElement.TryGetProperty(
+                    "options", out JsonElement options))
+                return [];
+
+            return options.EnumerateArray()
+                .Where(x => x.ValueKind == JsonValueKind.String)
+                .Select(x => x.GetString()!)
+                .ToList();
+        }
+        catch (JsonException)
+        {
+            return [];
+        }
+    }
 }

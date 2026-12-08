@@ -55,7 +55,8 @@ public class CreateEntryCommandHandler(
             Name = field.Name,
             FieldType = field.FieldType,
             IsRequired = field.IsRequired,
-            Order = field.Order
+            Order = field.Order,
+            Settings = field.Settings
         }).ToList();
         
         return JsonSerializer.Serialize(fields, entryRepository.JsonOptions());

@@ -7,4 +7,5 @@ public class FieldSnapshotDto
     public int FieldType { get; set; }
     public bool IsRequired { get; set; }
     public int Order { get; set; }
+    public string? Settings { get; set; }
 }
