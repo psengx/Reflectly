@@ -40,8 +40,6 @@ public class UpdateTemplateCommandHandler(
 
         foreach (TemplateFieldToCreateOrUpdateDto field in request.Fields)
         {
-            if (!field.Id.HasValue)
-                return null;
             HandleField(template, field);
         }
         
@@ -52,15 +50,20 @@ public class UpdateTemplateCommandHandler(
 
     private static void HandleField(TemplateEntity template, TemplateFieldToCreateOrUpdateDto field)
     {
-        TemplateFieldEntity? existingField = template.Fields.FirstOrDefault(x => x.Id == field!.Id!.Value);
-        if (existingField != null)
+        if (field.Id.HasValue)
         {
-            existingField.Name = field.Name;
-            existingField.FieldType = field.FieldType;
-            existingField.IsRequired = field.IsRequired;
-            existingField.Order = field.Order;
-            existingField.Settings = field.Settings;
-            return;
+            TemplateFieldEntity? existingField =
+                template.Fields.FirstOrDefault(x => x.Id == field.Id.Value);
+
+            if (existingField != null)
+            {
+                existingField.Name = field.Name;
+                existingField.FieldType = field.FieldType;
+                existingField.IsRequired = field.IsRequired;
+                existingField.Order = field.Order;
+                existingField.Settings = field.Settings;
+                return;
+            }
         }
         template.Fields.Add(new TemplateFieldEntity
         {
