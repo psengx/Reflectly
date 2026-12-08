@@ -1,3 +1,7 @@
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Unicode;
+using Application.DTO;
 using Application.Interfaces.Repositories;
 using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -14,7 +18,6 @@ public class EntryRepository(ApplicationContext context) : IEntryRepository
 
     public async Task<List<EntryEntity>> GetAllEntriesAsync()
     {
-        return await context.Entries.ToListAsync();
         return await context.Entries
             .Include(e => e.Template)
             .ToListAsync();
@@ -22,7 +25,6 @@ public class EntryRepository(ApplicationContext context) : IEntryRepository
 
     public async Task<EntryEntity?> GetEntryByIdAsync(Guid id)
     {
-        return await context.Entries.FirstOrDefaultAsync(e => e.Id == id);
         return await context.Entries
             .Include(e => e.Template)
             .FirstOrDefaultAsync(e => e.Id == id);

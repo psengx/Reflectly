@@ -1,6 +1,7 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Unicode;
+using Application.DTO;
 using Application.Interfaces.Repositories;
 using Domain.Entities;
 using FluentValidation;
@@ -8,7 +9,7 @@ using MediatR;
 
 namespace Application.Behavior.Entries.Commands;
 
-public class UpdateEntryCommand : IRequest<EntryEntity?>
+public class UpdateEntryCommand : IRequest<EntryWithFieldNamesDto?>
 {
     public Guid Id { get; set; }
     public Dictionary<Guid, string> Answers { get; set; }
@@ -16,9 +17,9 @@ public class UpdateEntryCommand : IRequest<EntryEntity?>
 
 public class UpdateEntryCommandHandler(
     IEntryRepository entryRepository,
-    IUnitOfWork unitOfWork) : IRequestHandler<UpdateEntryCommand, EntryEntity?>
+    IUnitOfWork unitOfWork) : IRequestHandler<UpdateEntryCommand, EntryWithFieldNamesDto?>
 {
-    public async Task<EntryEntity?> Handle(UpdateEntryCommand request, CancellationToken cancellationToken)
+    public async Task<EntryWithFieldNamesDto?> Handle(UpdateEntryCommand request, CancellationToken cancellationToken)
     {
         EntryEntity? entry = await entryRepository.GetEntryByIdAsync(request.Id);
         if (entry == null)
@@ -39,12 +40,8 @@ public class UpdateEntryCommandHandler(
         entry.Answers = JsonSerializer.Serialize(request.Answers, entryRepository.JsonOptions());
 
         await unitOfWork.SaveChangesAsync();
-        return entry;
+        return entryRepository.TransformFieldIdsToNames(entry);
     }
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        Encoder = JavaScriptEncoder.Create(UnicodeRanges.BasicLatin, UnicodeRanges.Cyrillic)
-    };
 }
 
 public class UpdateEntryCommandValidator : AbstractValidator<UpdateEntryCommand>

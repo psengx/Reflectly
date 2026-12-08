@@ -1,3 +1,5 @@
+using System.Text.Json;
+using Application.DTO;
 using Domain.Entities;
 
 namespace Application.Interfaces.Repositories;

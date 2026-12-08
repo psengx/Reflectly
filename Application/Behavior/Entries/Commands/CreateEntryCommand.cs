@@ -10,7 +10,7 @@ using MediatR;
 
 namespace Application.Behavior.Entries.Commands;
 
-public class CreateEntryCommand : IRequest<EntryEntity>
+public class CreateEntryCommand : IRequest<EntryWithFieldNamesDto>
 {
     public Guid TemplateId { get; set; }
     public Dictionary<Guid, string> Answers { get; set; }
@@ -19,9 +19,9 @@ public class CreateEntryCommand : IRequest<EntryEntity>
 public class CreateEntryCommandHandler(
     ITemplateRepository templateRepository,
     IEntryRepository entryRepository,
-    IUnitOfWork unitOfWork) : IRequestHandler<CreateEntryCommand, EntryEntity>
+    IUnitOfWork unitOfWork) : IRequestHandler<CreateEntryCommand, EntryWithFieldNamesDto>
 {
-    public async Task<EntryEntity> Handle(CreateEntryCommand request, CancellationToken cancellationToken)
+    public async Task<EntryWithFieldNamesDto> Handle(CreateEntryCommand request, CancellationToken cancellationToken)
     {
         TemplateEntity? template = await templateRepository.GetTemplateByIdAsync(request.TemplateId);
         if (template == null)
@@ -38,8 +38,8 @@ public class CreateEntryCommandHandler(
         
         await entryRepository.CreateEntryAsync(entry);
         await unitOfWork.SaveChangesAsync();
-        
-        return entry;
+
+        return entryRepository.TransformFieldIdsToNames(entry);
     }
 
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -47,7 +47,7 @@ public class CreateEntryCommandHandler(
         Encoder = JavaScriptEncoder.Create(UnicodeRanges.BasicLatin, UnicodeRanges.Cyrillic)
     };
 
-    public static string MakeFieldDefinitionSnapshot(TemplateEntity template)
+    public string MakeFieldDefinitionSnapshot(TemplateEntity template)
     {
         var fields = template.Fields.Select(field => new FieldSnapshotDto
         {
