@@ -53,9 +53,11 @@ public class EntryRepository(ApplicationContext context) : IEntryRepository
 
         return new EntryDto
         {
+            Id = entry.Id,
             TemplateName = entry.Template.Name,
             CreatedAt = entry.CreatedAt,
-            Answers = answersByName
+            Fields = fields.OrderBy(f => f.Order).ToList(),
+            Answers = answers
         };
     }
 }
