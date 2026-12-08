@@ -10,7 +10,7 @@ using MediatR;
 
 namespace Application.Behavior.Entries.Commands;
 
-public class CreateEntryCommand : IRequest<EntryWithFieldNamesDto>
+public class CreateEntryCommand : IRequest<EntryDto>
 {
     public Guid TemplateId { get; set; }
     public Dictionary<Guid, string> Answers { get; set; }
@@ -19,9 +19,9 @@ public class CreateEntryCommand : IRequest<EntryWithFieldNamesDto>
 public class CreateEntryCommandHandler(
     ITemplateRepository templateRepository,
     IEntryRepository entryRepository,
-    IUnitOfWork unitOfWork) : IRequestHandler<CreateEntryCommand, EntryWithFieldNamesDto>
+    IUnitOfWork unitOfWork) : IRequestHandler<CreateEntryCommand, EntryDto>
 {
-    public async Task<EntryWithFieldNamesDto> Handle(CreateEntryCommand request, CancellationToken cancellationToken)
+    public async Task<EntryDto> Handle(CreateEntryCommand request, CancellationToken cancellationToken)
     {
         TemplateEntity? template = await templateRepository.GetTemplateByIdAsync(request.TemplateId);
         if (template == null)
@@ -39,7 +39,7 @@ public class CreateEntryCommandHandler(
         await entryRepository.CreateEntryAsync(entry);
         await unitOfWork.SaveChangesAsync();
 
-        return entryRepository.TransformFieldIdsToNames(entry);
+        return entryRepository.TransformEntityToDto(entry);
     }
 
     private static readonly JsonSerializerOptions JsonOptions = new()
