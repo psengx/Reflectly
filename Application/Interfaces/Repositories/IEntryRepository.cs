@@ -8,5 +8,6 @@ public interface IEntryRepository
     Task<List<EntryEntity>> GetAllEntriesAsync();
     Task<EntryEntity?> GetEntryByIdAsync(Guid id);
     Task<bool> DeleteEntryAsync(EntryEntity entry);
+    EntryWithFieldNamesDto TransformFieldIdsToNames(EntryEntity entry);
     JsonSerializerOptions JsonOptions();
 }

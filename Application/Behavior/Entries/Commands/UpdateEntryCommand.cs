@@ -24,7 +24,6 @@ public class UpdateEntryCommandHandler(
         if (entry == null)
             return null;
         
-        List<TemplateFieldEntity> fields = JsonSerializer.Deserialize<List<TemplateFieldEntity>>(entry.FieldDefinitionSnapshot);
         List<TemplateFieldEntity> fields = JsonSerializer.Deserialize<List<TemplateFieldEntity>>(
             entry.FieldDefinitionSnapshot, entryRepository.JsonOptions());
 
