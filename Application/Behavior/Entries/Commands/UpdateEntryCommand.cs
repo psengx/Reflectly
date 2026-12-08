@@ -1,4 +1,6 @@
+using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Unicode;
 using Application.Interfaces.Repositories;
 using Domain.Entities;
 using FluentValidation;
@@ -33,11 +35,15 @@ public class UpdateEntryCommandHandler(
         if (unknownFieldIds.Any())
             throw new ArgumentException($"Неизвестные поля: {string.Join(", ", unknownFieldIds)}");
 
-        entry.Answers = JsonSerializer.Serialize(request.Answers);
+        entry.Answers = JsonSerializer.Serialize(request.Answers, JsonOptions);
 
         await unitOfWork.SaveChangesAsync();
         return entry;
     }
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        Encoder = JavaScriptEncoder.Create(UnicodeRanges.BasicLatin, UnicodeRanges.Cyrillic)
+    };
 }
 
 public class UpdateEntryCommandValidator : AbstractValidator<UpdateEntryCommand>

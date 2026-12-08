@@ -1,4 +1,8 @@
+using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Unicode;
+using Application.DTO;
 using Application.Interfaces.Repositories;
 using Domain.Entities;
 using FluentValidation;
@@ -22,20 +26,39 @@ public class CreateEntryCommandHandler(
         TemplateEntity? template = await templateRepository.GetTemplateByIdAsync(request.TemplateId);
         if (template == null)
             return null;
-
+        
         EntryEntity entry = new()
         {
             Id = Guid.NewGuid(),
             Template = template,
             CreatedAt = DateTime.UtcNow,
-            Answers = JsonSerializer.Serialize(request.Answers),
-            FieldDefinitionSnapshot = JsonSerializer.Serialize(template.Fields)
+            Answers = JsonSerializer.Serialize(request.Answers, JsonOptions),
+            FieldDefinitionSnapshot = MakeFieldDefinitionSnapshot(template)
         };
         
         await entryRepository.CreateEntryAsync(entry);
         await unitOfWork.SaveChangesAsync();
         
         return entry;
+    }
+
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        Encoder = JavaScriptEncoder.Create(UnicodeRanges.BasicLatin, UnicodeRanges.Cyrillic)
+    };
+
+    public static string MakeFieldDefinitionSnapshot(TemplateEntity template)
+    {
+        var fields = template.Fields.Select(field => new FieldSnapshotDto
+        {
+            Id = field.Id,
+            Name = field.Name,
+            FieldType = field.FieldType,
+            IsRequired = field.IsRequired,
+            Order = field.Order
+        }).ToList();
+
+        return JsonSerializer.Serialize(fields, JsonOptions);
     }
 }
 
