@@ -60,7 +60,7 @@ else
                         <form method="post"
                               asp-page-handler="Archive"
                               asp-route-id="@template.Id"
-                              onsubmit="return confirm('Архивировать этот шаблон?')">
+                              onsubmit="return confirmArchive(event, this)">
                             <button type="submit" class="btn btn-danger">
                                 Архивировать
                             </button>

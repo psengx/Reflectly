@@ -76,29 +76,32 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             const counter = container.querySelector("[data-checklist-counter]");
+        }
 
-            if (counter) {
-                counter.textContent =
-                    `${items.filter(x => x.done).length} из ${items.length} выполнено`;
+        function addItem(keepFocus = true) {
+            const text = input.value.trim();
+            if (!text) return;
+            items.push({ text, done: false });
+            input.value = '';
+            save();
+            render();
+            if (keepFocus) {
+                input.focus();
             }
         }
 
-        function addItem() {
-            const text = input.value.trim();
+        addButton.addEventListener('click', () => addItem(true));
 
-            if (!text) return;
+        input.addEventListener('keydown', event => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                addItem(true);
+            }
+        });
 
-            items.push({
-                text,
-                done: false
-            });
-
-            input.value = "";
-
-            save();
-            render();
-            input.focus();
-        }
+        input.addEventListener('blur', () => {
+            addItem(false);
+        });
 
         addButton.addEventListener("click", addItem);
 

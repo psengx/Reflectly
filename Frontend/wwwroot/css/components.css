@@ -1,149 +1,107 @@
 /* Buttons */
-.btn {
+
+.btn,
+.button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-
-    min-height: 44px;
-    padding: 11px 20px;
-
-    border: 1px solid transparent;
-    border-radius: var(--radius-md);
-
+    min-height: 42px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 12px;
+    font: inherit;
     font-size: 14px;
-    font-weight: 600;
+    text-decoration: none;
     cursor: pointer;
-
     transition: var(--transition);
 }
-.btn-primary {
+
+.btn {
+    min-height: 44px;
+    padding: 11px 20px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+}
+
+.button:hover {
+    opacity: 0.85;
+}
+
+.btn-primary,
+.button-primary {
     color: var(--base);
     background: var(--accent);
 }
+
 .btn-primary:hover {
     background: var(--accent-hover);
 }
-.btn-secondary {
+
+.btn-secondary,
+.button-secondary {
     color: var(--text);
     background: var(--surface);
 }
+
 .btn-secondary:hover {
     background: var(--surface-hover);
 }
+
 .btn-ghost {
     color: var(--subtext);
     background: transparent;
 }
+
 .btn-ghost:hover {
     color: var(--accent);
     background: var(--accent-soft);
 }
+
 .btn-danger {
     color: var(--danger);
     background: var(--surface);
 }
+
 .btn-danger:hover {
     background: var(--surface-hover);
 }
 
-/* Cards */
+.button-danger {
+    color: var(--danger);
+    background: rgba(243, 139, 168, 0.12);
+    border: 1px solid rgba(243, 139, 168, 0.2);
+}
+
+.button-danger:hover {
+    background: rgba(243, 139, 168, 0.2);
+}
+
+/* General components */
+
 .card {
     padding: 24px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
 }
-.card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 20px;
-}
-.card-header h2,
-.card-header h3 {
-    margin: 0;
-}
 
-/* Form controls */
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 20px;
-}
-.form-label {
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 500;
-}
-.form-control {
-    width: 100%;
-    min-height: 46px;
-    padding: 12px 14px;
-
-    color: var(--text);
-    background: var(--mantle);
-
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    outline: none;
-
-    transition: var(--transition);
-}
-.form-control:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
-}
-.form-control::placeholder {
-    color: var(--subtext);
-}
-textarea.form-control {
-    min-height: 120px;
-    resize: vertical;
-}
-
-/* Links */
-.text-link {
-    color: var(--accent);
-    transition: var(--transition);
-}
-.text-link:hover {
-    color: var(--accent-hover);
-}
-
-/* Badges */
 .badge {
     display: inline-flex;
     align-items: center;
     padding: 5px 10px;
-
     color: var(--accent);
     background: var(--accent-soft);
-
     border-radius: 20px;
     font-size: 12px;
     font-weight: 500;
 }
 
-/* Entry cards */
-.entry-card-title {
-    margin-bottom: 6px;
-    font-weight: 600;
-}
-.entry-card-meta {
-    color: var(--subtext);
-    font-size: 13px;
-}
-
-/* Section helpers */
 .section {
     margin-top: 36px;
 }
-.section-title {
-    margin-bottom: 18px;
-}
+
 .section-header {
     display: flex;
     align-items: center;
@@ -151,115 +109,22 @@ textarea.form-control {
     gap: 16px;
     margin-bottom: 18px;
 }
+
 .section-header h2 {
     margin: 0;
-}
-.stack {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-.row-between {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    font-size: 20px;
 }
 
-@media (max-width: 600px) {
-    .card {
-        padding: 18px;
-    }
-
-    .section-header {
-        align-items: flex-start;
-    }
-
-    .row-between {
-        flex-wrap: wrap;
-    }
+.text-link {
+    color: var(--accent);
+    transition: var(--transition);
 }
 
-.page-header h1 {
-    margin: 0;
+.text-link:hover {
+    color: var(--accent-hover);
 }
 
-.page-description {
-    color: var(--subtext);
-    margin-top: 8px;
-}
-
-.template-list {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.template-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 24px;
-}
-
-.template-card-content {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    min-width: 0;
-}
-
-.template-card h2 {
-    font-size: 18px;
-    margin: 0;
-}
-
-.template-meta {
-    color: var(--subtext);
-    font-size: 13px;
-    margin: 6px 0 0;
-}
-
-.template-fields {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.template-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-}
-
-.template-actions form {
-    margin: 0;
-}
-
-@media (max-width: 600px) {
-    .page-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .template-card {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .template-actions {
-        width: 100%;
-    }
-}
-.template-status.archived {
-    display: inline-block;
-    padding: 4px 10px 4px 0px;
-    background: var(--surface);
-    color: var(--danger);
-}
-
-/* Общая структура страниц */
+/* Page headers */
 
 .page-header {
     display: flex;
@@ -273,56 +138,92 @@ textarea.form-control {
     margin: 8px 0;
 }
 
+.page-header p {
+    margin-bottom: 0;
+    color: var(--muted);
+}
+
 .page-description {
-    color: var(--subtext);
     margin: 0;
+    color: var(--subtext);
 }
 
 .back-link,
 .change-template-link {
     color: var(--accent);
-    text-decoration: none;
     font-size: 14px;
 }
 
-.button {
-    display: inline-flex;
+.back-link {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--subtext);
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+/* Templates */
+
+.template-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.template-card {
+    display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.template-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.template-card h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.template-fields {
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    min-height: 42px;
-    padding: 0 18px;
-    border: 0;
-    border-radius: 12px;
-    text-decoration: none;
-    font: inherit;
-    font-size: 14px;
-    cursor: pointer;
-    transition: opacity .2s, background .2s;
 }
 
-.button:hover {
-    opacity: .85;
+.template-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 8px;
 }
 
-.button-primary {
-    background: var(--accent);
-    color: var(--base);
+.template-actions form,
+.entry-details-actions form {
+    margin: 0;
 }
 
-.button-secondary {
+.template-status.archived {
+    display: inline-block;
+    padding: 4px 10px 4px 0;
+    color: var(--danger);
     background: var(--surface);
-    color: var(--text);
 }
 
-/* История */
+/* History */
 
 .history-filters {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
-    padding: 18px;
     margin-bottom: 30px;
+    padding: 18px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
@@ -345,26 +246,38 @@ textarea.form-control {
 .form-control {
     width: 100%;
     min-width: 0;
+    min-height: 46px;
     padding: 11px 13px;
     color: var(--text);
     background: var(--base);
     border: 1px solid var(--border);
     border-radius: 10px;
-    font: inherit;
     outline: none;
+    font: inherit;
+    transition: var(--transition);
 }
 
 .filter-field input:focus,
 .filter-field select:focus,
 .form-control:focus {
     border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.form-control::placeholder {
+    color: var(--subtext);
+}
+
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
 }
 
 .filter-actions {
     display: flex;
+    grid-column: 1 / -1;
     align-items: flex-end;
     gap: 8px;
-    grid-column: 1 / -1;
 }
 
 .history-list {
@@ -393,11 +306,10 @@ textarea.form-control {
     gap: 16px;
     padding: 17px 19px;
     color: var(--text);
-    text-decoration: none;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    transition: border-color .2s, transform .2s;
+    transition: border-color var(--transition), transform var(--transition);
 }
 
 .entry-card:hover {
@@ -422,7 +334,7 @@ textarea.form-control {
     font-size: 20px;
 }
 
-/* Пустые состояния */
+/* Empty states */
 
 .empty-state {
     display: flex;
@@ -450,7 +362,7 @@ textarea.form-control {
     font-size: 32px;
 }
 
-/* Выбор шаблона */
+/* Entry creation */
 
 .template-selection h2 {
     margin-bottom: 18px;
@@ -469,11 +381,10 @@ textarea.form-control {
     justify-content: space-between;
     padding: 18px;
     color: var(--text);
-    text-decoration: none;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    transition: border-color .2s;
+    transition: border-color var(--transition);
 }
 
 .template-choice:hover {
@@ -496,8 +407,6 @@ textarea.form-control {
     font-size: 20px;
 }
 
-/* Форма записи */
-
 .entry-form {
     display: flex;
     flex-direction: column;
@@ -505,11 +414,15 @@ textarea.form-control {
     max-width: 720px;
 }
 
-.entry-form-heading {
-    padding: 20px;
+.entry-form-heading,
+.entry-field {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
+}
+
+.entry-form-heading {
+    padding: 20px;
 }
 
 .entry-form-label {
@@ -527,9 +440,6 @@ textarea.form-control {
     flex-direction: column;
     gap: 10px;
     padding: 19px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 15px;
 }
 
 .entry-field-label {
@@ -538,38 +448,72 @@ textarea.form-control {
 }
 
 .required-mark {
-    color: var(--danger, var(--danger));
+    color: var(--danger);
 }
 
-.form-control {
-    box-sizing: border-box;
-    resize: vertical;
+.checklist-options,
+.checklist-list {
+    display: flex;
+    flex-direction: column;
 }
 
 .checklist-options {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    gap: 12px;
 }
 
-.checklist-option {
+.checklist-list {
+    gap: 8px;
+}
+
+.checklist-item {
     display: flex;
     align-items: center;
-    gap: 10px;
-    color: var(--text);
-    cursor: pointer;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border-radius: 10px;
 }
 
-.checklist-option input {
-    width: 17px;
-    height: 17px;
+.checklist-item input {
+    flex-shrink: 0;
     accent-color: var(--accent);
 }
 
-.field-hint {
-    margin: 0;
+.checklist-item span {
+    flex: 1;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.checklist-item-done {
+    color: var(--subtext) !important;
+    text-decoration: line-through;
+}
+
+.checklist-remove {
     color: var(--subtext);
-    font-size: 13px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.checklist-remove:hover {
+    color: var(--text);
+}
+
+.checklist-add {
+    display: flex;
+    gap: 8px;
+}
+
+.checklist-add input {
+    flex: 1;
+    min-width: 0;
+}
+
+.checklist-details {
+    white-space: pre-line;
 }
 
 .toggle-control {
@@ -595,44 +539,9 @@ textarea.form-control {
 }
 
 .validation-summary,
-.form-error {
-    color: var(--danger);
-    font-size: 13px;
-}
-
 .field-validation-error {
     color: var(--danger);
-    font-size: 12px;
-}
-
-/* Адаптивность */
-
-@media (max-width: 760px) {
-    .history-filters {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .page-header {
-        flex-direction: column;
-    }
-}
-
-@media (max-width: 480px) {
-    .history-filters {
-        grid-template-columns: 1fr;
-    }
-
-    .filter-actions {
-        flex-wrap: wrap;
-    }
-
-    .entry-form-actions {
-        flex-direction: column-reverse;
-    }
-
-    .entry-form-actions .button {
-        width: 100%;
-    }
+    font-size: 13px;
 }
 
 /* Entry details */
@@ -669,15 +578,15 @@ textarea.form-control {
     display: inline-flex;
     align-items: center;
     padding: 5px 12px;
-    border-radius: var(--radius-sm);
-    background: var(--surface);
     color: var(--subtext);
+    background: var(--surface);
+    border-radius: var(--radius-sm);
     font-size: 13px;
 }
 
 .toggle-result-active {
-    background: var(--accent-soft);
     color: var(--accent);
+    background: var(--accent-soft);
 }
 
 .entry-details-actions {
@@ -686,102 +595,91 @@ textarea.form-control {
     margin-top: 20px;
 }
 
-.entry-details-actions form {
+/* Confirmation dialog */
+
+.confirm-dialog {
+    width: min(420px, calc(100% - 32px));
+    padding: 0;
+    color: var(--text);
+    background: var(--mantle);
+    border: 1px solid var(--surface-hover);
+    border-radius: 16px;
+}
+
+.confirm-dialog::backdrop {
+    background: rgba(24, 24, 37, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+.confirm-dialog-content {
+    padding: 24px;
+}
+
+.confirm-dialog-content h3 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.confirm-dialog-content p {
     margin: 0;
-}
-
-.back-link {
-    display: inline-block;
-    margin-bottom: 12px;
     color: var(--subtext);
-    text-decoration: none;
-    font-size: 14px;
+    line-height: 1.5;
 }
 
-.back-link:hover {
-    color: var(--accent);
+.confirm-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
 }
 
-.button-danger {
-    background: rgba(243, 139, 168, 0.12);
-    color: var(--danger);
-    border: 1px solid rgba(243, 139, 168, 0.2);
-}
+/* Responsive */
 
-.button-danger:hover {
-    background: rgba(243, 139, 168, 0.2);
-}
+@media (max-width: 760px) {
+    .history-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
-@media (max-width: 480px) {
-    .entry-details-actions {
+    .page-header,
+    .template-card {
+        align-items: flex-start;
         flex-direction: column;
     }
 
+    .template-actions {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .card {
+        padding: 18px;
+    }
+
+    .section-header {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .history-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-actions {
+        flex-wrap: wrap;
+    }
+
+    .entry-form-actions,
+    .entry-details-actions {
+        flex-direction: column-reverse;
+    }
+
+    .entry-form-actions .button,
     .entry-details-actions .button,
     .entry-details-actions form,
     .entry-details-actions form button {
         width: 100%;
     }
-}
-.checklist-options {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.checklist-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.checklist-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 12px;
-    background: var(--surface);
-    border-radius: 10px;
-}
-
-.checklist-item input {
-    accent-color: var(--accent);
-    flex-shrink: 0;
-}
-
-.checklist-item span {
-    flex: 1;
-    color: var(--text);
-    overflow-wrap: anywhere;
-}
-
-.checklist-item-done {
-    color: var(--subtext) !important;
-    text-decoration: line-through;
-}
-
-.checklist-remove {
-    border: none;
-    background: transparent;
-    color: var(--subtext);
-    cursor: pointer;
-    font-size: 20px;
-}
-
-.checklist-remove:hover {
-    color: var(--text);
-}
-
-.checklist-add {
-    display: flex;
-    gap: 8px;
-}
-
-.checklist-add input {
-    flex: 1;
-    min-width: 0;
-}
-
-.checklist-details {
-    white-space: pre-line;
 }

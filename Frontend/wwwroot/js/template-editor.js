@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const settings = field.querySelector(".settings-group");
 
         if (select && settings) {
-            settings.hidden = select.value !== "4";
+            settings.style.display = select.value === "4" ? "block" : "none";
         }
     }
 
@@ -47,9 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (Array.isArray(settings.options)) {
                     textarea.value = settings.options.join("\n");
                 }
-            } catch {
-                // Поддерживаем старые настройки в формате строк.
-            }
+            } catch {}
         });
     }
 
@@ -100,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </select>
             </div>
 
-            <div class="form-group settings-group" hidden>
+            <div class="form-group settings-group" style="display: none;">
                 <label>Варианты ответа</label>
                 <textarea data-name="Settings"
                           class="form-control field-settings"
@@ -156,5 +154,21 @@ document.addEventListener("DOMContentLoaded", () => {
     form.addEventListener("submit", () => {
         updateIndexes();
         encodeSettings();
+    });
+    document.addEventListener('change', function (e) {
+        // Проверяем, что изменился именно наш select с классом field-type
+        if (e.target && e.target.classList.contains('field-type')) {
+            const select = e.target;
+
+            // Ищем ближайший блок .settings-group в рамках текущего поля
+            // (предполагается, что оба form-group лежат в общем родителе, например .field-item)
+            const fieldContainer = select.closest('.form-group').parentElement;
+            const settingsGroup = fieldContainer.querySelector('.settings-group');
+
+            if (settingsGroup) {
+                // Если выбрано значение "4", убираем hidden, иначе — ставим
+                settingsGroup.hidden = (select.value !== '4');
+            }
+        }
     });
 });

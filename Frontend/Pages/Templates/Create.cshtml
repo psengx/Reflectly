@@ -51,26 +51,26 @@
                                placeholder="Например, Что хорошего произошло?"
                                required />
                     </div>
-
                     <div class="form-group">
                         <label>Тип поля</label>
                         <select name="Fields[@i].FieldType" class="form-control field-type">
-                            <option value="0">Текст</option>
-                            <option value="1">Список задач</option>
-                            <option value="2">Дата и время</option>
-                            <option value="3">Переключатель</option>
-                            <option value="4">Выбор варианта</option>
+                            <option value="0" selected="@(Model.Fields[i].FieldType == 0)">Текст</option>
+                            <option value="1" selected="@(Model.Fields[i].FieldType == 1)">Список задач</option>
+                            <option value="2" selected="@(Model.Fields[i].FieldType == 2)">Дата и время</option>
+                            <option value="3" selected="@(Model.Fields[i].FieldType == 3)">Переключатель</option>
+                            <option value="4" selected="@(Model.Fields[i].FieldType == 4)">Выбор варианта</option>
                         </select>
                     </div>
-
-                    <div class="form-group settings-group" hidden>
+                    
+                    <div class="form-group settings-group"
+                         hidden="@(Model.Fields[i].FieldType != 4)">
                         <label>Варианты ответа</label>
                         <textarea name="Fields[@i].Settings"
                                   class="form-control field-settings"
-                                  placeholder="Каждый вариант с новой строки"></textarea>
+                                  placeholder="Каждый вариант с новой строки">@Model.Fields[i].Settings</textarea>
                         <small>Используется для типа «Выбор варианта».</small>
                     </div>
-
+                    
                     <label class="checkbox-label">
                         <input type="checkbox"
                                name="Fields[@i].IsRequired"

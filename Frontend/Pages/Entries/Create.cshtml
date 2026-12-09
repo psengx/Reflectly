@@ -20,10 +20,6 @@
         {
             <div class="empty-state">
                 <h2>Нет доступных шаблонов</h2>
-                <p>Сначала создай активный шаблон.</p>
-                <a asp-page="/Templates/Create" class="button button-primary">
-                    Создать шаблон
-                </a>
             </div>
         }
         else
@@ -111,9 +107,7 @@ else
                                     +
                                 </button>
                             </div>
-
-                            <span class="field-hint" data-checklist-counter></span>
-
+                            
                             <input type="hidden"
                                    id="@inputId"
                                    name="Answers[@fieldId]"

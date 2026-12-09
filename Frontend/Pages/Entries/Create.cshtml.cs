@@ -71,6 +71,7 @@ public class CreateModel(
     {
         Templates = (await templateService.GetAllAsync())
             .Where(t => !t.IsArchived)
+            .OrderByDescending(t => t.CreatedAt)
             .ToList();
     }
 

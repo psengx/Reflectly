@@ -1,4 +1,5 @@
 ﻿@page
+@using System.Globalization
 @model Frontend.Pages.IndexModel
 
 @{
@@ -53,7 +54,7 @@
                             <h3>@entry.TemplateName</h3>
 
                             <p>
-                                @entry.CreatedAt.ToLocalTime().ToString("HH:mm")
+                                @entry.CreatedAt.ToLocalTime().ToString("d MMMM HH:mm", new CultureInfo("ru-RU"))
                             </p>
                         </div>
 

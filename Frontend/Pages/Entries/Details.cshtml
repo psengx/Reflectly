@@ -36,9 +36,7 @@
             {
                 var answer = Model.FormatAnswer(field);
 
-                <p class="entry-detail-answer checklist-details">
-                    @answer
-                </p>
+                <p class="entry-detail-answer checklist-details">@answer</p>
             }
             else if (field.FieldType == 2)
             {
@@ -75,7 +73,7 @@
     <form method="post"
           asp-page-handler="Delete"
           asp-route-id="@Model.Entry.Id"
-          onsubmit="return confirm('Удалить эту запись?');">
+          onsubmit="return confirmDelete(event, this);">
 
         <button type="submit" class="button button-danger">
             Удалить
