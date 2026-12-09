@@ -779,3 +779,40 @@ textarea.form-control {
 .checklist-details {
     white-space: pre-line;
 }
+
+.confirm-dialog {
+    width: min(420px, calc(100% - 32px));
+    padding: 0;
+    border: 1px solid var(--surface-hover);
+    border-radius: 16px;
+    background: var(--mantle);
+    color: var(--text);
+}
+
+.confirm-dialog::backdrop {
+    background: rgba(24, 24, 37, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+.confirm-dialog-content {
+    padding: 24px;
+}
+
+.confirm-dialog-content h3 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.confirm-dialog-content p {
+    margin: 0;
+    color: var(--subtext);
+    line-height: 1.5;
+}
+
+.confirm-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}

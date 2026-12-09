@@ -73,7 +73,7 @@
     <form method="post"
           asp-page-handler="Delete"
           asp-route-id="@Model.Entry.Id"
-          onsubmit="return confirm('Удалить эту запись?');">
+          onsubmit="return confirmDelete(event, this);">
 
         <button type="submit" class="button button-danger">
             Удалить
