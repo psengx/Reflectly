@@ -47,9 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (Array.isArray(settings.options)) {
                     textarea.value = settings.options.join("\n");
                 }
-            } catch {
-                // Поддерживаем старые настройки в формате строк.
-            }
+            } catch {}
         });
     }
 

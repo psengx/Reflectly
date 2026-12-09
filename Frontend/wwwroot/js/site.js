@@ -1,46 +1,49 @@
 ﻿function showConfirm(message, title = "Подтверждение действия") {
-    return new Promise((resolve) => {
-        const dialog = document.getElementById("confirm-dialog");
-        const messageElement = document.getElementById("confirm-message");
-        const titleElement = document.getElementById("confirm-title");
+    const dialog = document.getElementById("confirm-dialog");
 
-        const cancelButton = document.getElementById("confirm-cancel");
-        const confirmButton = document.getElementById("confirm-ok");
+    document.getElementById("confirm-title").textContent = title;
+    document.getElementById("confirm-message").textContent = message;
 
-        titleElement.textContent = title;
-        messageElement.textContent = message;
-
-        dialog.showModal();
-
-        cancelButton.onclick = () => dialog.close("cancel");
-        confirmButton.onclick = () => dialog.close("confirm");
-
+    return new Promise(resolve => {
         dialog.addEventListener("close", () => {
             resolve(dialog.returnValue === "confirm");
         }, { once: true });
+
+        document.getElementById("confirm-cancel").onclick = () => {
+            dialog.close("cancel");
+        };
+
+        document.getElementById("confirm-ok").onclick = () => {
+            dialog.close("confirm");
+        };
+
+        dialog.showModal();
     });
 }
-async function confirmDelete(event, form) {
+async function confirmAction(event, form, message, title) {
     event.preventDefault();
 
-    const confirmed = await showConfirm(
+    if (await showConfirm(message, title)) {
+        form.submit();
+    }
+
+    return false;
+}
+
+function confirmDelete(event, form) {
+    return confirmAction(
+        event,
+        form,
         "Точно удалить эту запись?",
         "Удаление записи"
     );
-
-    if (confirmed) {
-        form.submit();
-    }
 }
-async function confirmArchive(event, form) {
-    event.preventDefault();
 
-    const confirmed = await showConfirm(
+function confirmArchive(event, form) {
+    return confirmAction(
+        event,
+        form,
         "Точно архивировать?",
         "Архивирование шаблона"
     );
-
-    if (confirmed) {
-        form.submit();
-    }
 }
