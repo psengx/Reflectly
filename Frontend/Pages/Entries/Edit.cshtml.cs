@@ -52,7 +52,7 @@ public class EditModel(EntryService entryService) : PageModel
         {
             if (!Answers.ContainsKey(field.Id))
             {
-                Answers[field.Id] = field.FieldType == 1 ? "[]" : "";
+                Answers[field.Id] = Entry.Answers[field.Id];
             }
         }
     }
