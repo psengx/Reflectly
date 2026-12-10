@@ -46,26 +46,18 @@ public class EntryRepository(ApplicationContext context) : IEntryRepository
     public EntryDto TransformEntityToDto(EntryEntity entry)
     {
         Dictionary<Guid, string> answers = JsonSerializer.Deserialize<Dictionary<Guid, string>>(
-            entry.Answers, JsonOptions()) ?? new();
+            entry.Answers, JsonOptions()) ?? [];
 
         List<FieldSnapshotDto> fields = JsonSerializer.Deserialize<List<FieldSnapshotDto>>(
-            entry.FieldDefinitionSnapshot, JsonOptions()) ?? new();
+            entry.FieldDefinitionSnapshot, JsonOptions()) ?? [];
 
-        Dictionary<Guid, string> fieldsById = fields.ToDictionary(
-            field => field.Id,
-            field => field.Name
-        );
-        Dictionary<string, string> answersByName = answers
-            .Where(answer => fieldsById.ContainsKey(answer.Key))
-            .ToDictionary(
-                answer => fieldsById[answer.Key],
-                answer => answer.Value
-            );
-        return new EntryDto()
+        return new EntryDto
         {
+            Id = entry.Id,
             TemplateName = entry.Template.Name,
             CreatedAt = entry.CreatedAt,
-            Answers = answersByName
+            Fields = fields.OrderBy(f => f.Order).ToList(),
+            Answers = answers
         };
     }
 }

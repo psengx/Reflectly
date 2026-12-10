@@ -123,21 +123,4 @@ public class TemplateFieldToCreateOrUpdateDtoValidator
          //   .Must(BeValidJson)
           //  .WithMessage("Настройки поля должны содержать корректный JSON.");
     }
-
-    private static bool BeValidJson(string? settings)
-    {
-        if (string.IsNullOrWhiteSpace(settings))
-            return true;
-
-        try
-        {
-            using var document = System.Text.Json.JsonDocument.Parse(settings);
-
-            return document.RootElement.ValueKind == System.Text.Json.JsonValueKind.Object;
-        }
-        catch (System.Text.Json.JsonException)
-        {
-            return false;
-        }
-    }
 }

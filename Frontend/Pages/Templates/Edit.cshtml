@@ -1,0 +1,105 @@
+@page "{id:guid}"
+@model Frontend.Pages.Templates.EditModel
+
+@{
+    ViewData["Title"] = "Редактирование шаблона";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Редактирование шаблона</h1>
+        <p class="page-description">Измени название и состав полей</p>
+    </div>
+</div>
+
+<form method="post" class="template-form">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="Name">Название шаблона</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="validation-error"></span>
+    </div>
+
+    <div class="form-section">
+        <div class="section-header">
+            <h2>Поля шаблона</h2>
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    id="add-field">
+                + Добавить поле
+            </button>
+        </div>
+
+        <div id="fields-container">
+            @for (int i = 0; i < Model.Fields.Count; i++)
+            {
+                <div class="field-editor">
+                    <div class="field-editor-header">
+                        <span class="field-number">Поле @(i + 1)</span>
+                        <button type="button" class="remove-field">Удалить</button>
+                    </div>
+
+                    <input type="hidden"
+                           name="Fields[@i].Id"
+                           value="@Model.Fields[i].Id" />
+
+                    <div class="form-group">
+                        <label>Название поля</label>
+                        <input name="Fields[@i].Name"
+                               value="@Model.Fields[i].Name"
+                               class="form-control"
+                               required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Тип поля</label>
+                        <select name="Fields[@i].FieldType" class="form-control field-type">
+                            <option value="0" selected="@(Model.Fields[i].FieldType == 0)">Текст</option>
+                            <option value="1" selected="@(Model.Fields[i].FieldType == 1)">Список задач</option>
+                            <option value="2" selected="@(Model.Fields[i].FieldType == 2)">Дата и время</option>
+                            <option value="3" selected="@(Model.Fields[i].FieldType == 3)">Переключатель</option>
+                            <option value="4" selected="@(Model.Fields[i].FieldType == 4)">Выбор варианта</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group settings-group"
+                         hidden="@(Model.Fields[i].FieldType != 4)">
+                        <label>Варианты ответа</label>
+                        <textarea name="Fields[@i].Settings"
+                                  class="form-control field-settings"
+                                  placeholder="Каждый вариант с новой строки">@Model.Fields[i].Settings</textarea>
+                        <small>Используется для типа «Выбор варианта».</small>
+                    </div>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox"
+                               name="Fields[@i].IsRequired"
+                               value="true"
+                               checked="@Model.Fields[i].IsRequired" />
+                        Обязательное поле
+                    </label>
+
+                    <input type="hidden" name="Fields[@i].Order" value="@i" />
+                </div>
+            }
+        </div>
+    </div>
+
+    <div asp-validation-summary="All" class="validation-error"></div>
+
+    <div class="form-actions">
+        <a asp-page="/Templates/Index" class="btn btn-secondary">
+            Отмена
+        </a>
+
+        <button type="submit" class="btn btn-primary">
+            Сохранить изменения
+        </button>
+    </div>
+</form>
+
+@section Scripts {
+    <script src="~/js/template-editor.js" asp-append-version="true"></script>
+}

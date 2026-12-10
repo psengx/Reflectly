@@ -1,0 +1,42 @@
+<div class="field-editor-header">
+    <span class="field-number"></span>
+    <button type="button" class="remove-field">Удалить</button>
+</div>
+
+<input type="hidden" data-name="Id" value="" />
+
+<div class="form-group">
+    <label>Название поля</label>
+    <input data-name="Name"
+           class="form-control"
+           placeholder="Название поля"
+           required />
+</div>
+
+<div class="form-group">
+    <label>Тип поля</label>
+    <select data-name="FieldType" class="form-control field-type">
+        <option value="0">Текст</option>
+        <option value="1">Список задач</option>
+        <option value="2">Дата и время</option>
+        <option value="3">Переключатель</option>
+        <option value="4">Выбор варианта</option>
+    </select>
+</div>
+
+<div class="form-group settings-group" style="display: none;">
+    <label>Варианты ответа</label>
+    <textarea data-name="Settings"
+              class="form-control field-settings"
+              placeholder="Каждый вариант с новой строки"></textarea>
+    <small>Используется для типа «Выбор варианта».</small>
+</div>
+
+<label class="checkbox-label">
+    <input type="checkbox"
+           data-name="IsRequired"
+           value="true" />
+    Обязательное поле
+</label>
+
+<input type="hidden" data-name="Order" value="0" />

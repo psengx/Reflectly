@@ -1,0 +1,158 @@
+
+@page "{id:guid}"
+@model Frontend.Pages.Entries.EditModel
+
+@{
+    ViewData["Title"] = "Редактирование записи";
+}
+
+<div class="page-header">
+    <div>
+        <a asp-page="/Entries/Details"
+           asp-route-id="@RouteData.Values["id"]"
+           class="back-link">
+            ← Назад к записи
+        </a>
+
+        <h1>Редактирование</h1>
+    </div>
+</div>
+
+@if (Model.Entry != null)
+{
+    <form method="post" class="entry-form">
+        <div class="entry-form-heading">
+            <span class="entry-form-label">Шаблон</span>
+            <h2>@Model.Entry.TemplateName</h2>
+            <p class="field-hint">
+                Запись от @Model.Entry.CreatedAt.ToLocalTime().ToString("d MMMM yyyy, HH:mm")
+            </p>
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        @foreach (var field in Model.Entry.Fields.OrderBy(f => f.Order))
+        {
+            var fieldId = field.Id;
+            var inputId = $"answer-{fieldId}";
+            var answer = Model.Answers.GetValueOrDefault(fieldId) ?? "";
+
+            var options = Model.GetSelectOptions(field.Settings);
+
+            var fieldSettings = Model.Entry.Fields
+                .First(f => f.Id == fieldId);
+
+            <div class="entry-field">
+                <label class="entry-field-label" for="@inputId">
+                    @field.Name
+                    @if (field.IsRequired)
+                    {
+                        <span class="required-mark">*</span>
+                    }
+                </label>
+
+                @switch (field.FieldType)
+                {
+                    case 0:
+                        <textarea id="@inputId"
+                                  name="Answers[@fieldId]"
+                                  class="form-control"
+                                  rows="3"
+                                  required="@field.IsRequired">@answer</textarea>
+                        break;
+
+                    case 1:
+                        <div class="checklist-options" data-checklist
+                             data-target="@inputId">
+
+                            <div class="checklist-list" data-checklist-list></div>
+
+                            <div class="checklist-add">
+                                <input type="text"
+                                       class="form-control"
+                                       placeholder="Новая задача..."
+                                       data-checklist-input />
+
+                                <button type="button"
+                                        class="button button-secondary"
+                                        data-checklist-add>
+                                    +
+                                </button>
+                            </div>
+                            
+                            <input type="hidden"
+                                   id="@inputId"
+                                   name="Answers[@fieldId]"
+                                   value="@(string.IsNullOrWhiteSpace(answer) ? "[]" : answer)" />
+                        </div>
+                        break;
+
+                    case 2:
+                        <input type="datetime-local"
+                               id="@inputId"
+                               name="Answers[@fieldId]"
+                               class="form-control"
+                               value="@answer"
+                               required="@field.IsRequired" />
+                        break;
+
+                    case 3:
+                        <label class="toggle-control">
+                            <input type="checkbox"
+                                   data-toggle
+                                   data-target="@inputId" />
+                            <span class="toggle-track"></span>
+                            <span>Да</span>
+                        </label>
+
+                        <input type="hidden"
+                               id="@inputId"
+                               name="Answers[@fieldId]"
+                               value="@(string.IsNullOrWhiteSpace(answer) ? "false" : answer)" />
+                        break;
+
+                    case 4:
+                        <select id="@inputId"
+                                name="Answers[@fieldId]"
+                                class="form-control"
+                                required="@field.IsRequired">
+
+                            <option value="">Выбери вариант</option>
+
+                            @foreach (var option in options)
+                            {
+                                <option value="@option"
+                                        selected="@(answer == option)">
+                                    @option
+                                </option>
+                            }
+                        </select>
+                        break;
+
+                    default:
+                        <textarea id="@inputId"
+                                  name="Answers[@fieldId]"
+                                  class="form-control"
+                                  rows="3">@answer</textarea>
+                        break;
+                }
+            </div>
+        }
+
+        <div class="entry-form-actions">
+            <a asp-page="/Entries/Details"
+               asp-route-id="@Model.Entry.Id"
+               class="button button-secondary">
+                Отмена
+            </a>
+
+            <button type="submit" class="button button-primary">
+                Сохранить изменения
+            </button>
+        </div>
+    </form>
+}
+
+@section Scripts {
+    <script src="~/js/entry-form.js" asp-append-version="true"></script>
+}

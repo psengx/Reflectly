@@ -1,0 +1,116 @@
+
+@page
+@model Frontend.Pages.History.IndexModel
+
+@{
+    ViewData["Title"] = "История";
+}
+
+<div class="page-header">
+    <div>
+        <h1>История</h1>
+    </div>
+
+    <a asp-page="/Entries/Create" class="button button-primary">
+        + Новая запись
+    </a>
+</div>
+
+<form method="get" class="history-filters">
+    <div class="filter-field">
+        <label asp-for="TemplateId">Шаблон</label>
+        <select asp-for="TemplateId">
+            <option value="">Все шаблоны</option>
+            @foreach (var template in Model.Templates)
+            {
+                <option value="@template.Id">@template.Name</option>
+            }
+        </select>
+    </div>
+
+    <div class="filter-field">
+        <label asp-for="From">После</label>
+        <input asp-for="From" type="date" />
+    </div>
+
+    <div class="filter-field">
+        <label asp-for="To">До</label>
+        <input asp-for="To" type="date" />
+    </div>
+
+    <div class="filter-field">
+        <label asp-for="SortDescending">Сортировка</label>
+        <select asp-for="SortDescending">
+            <option value="true">Сначала новые</option>
+            <option value="false">Сначала старые</option>
+        </select>
+    </div>
+
+    <div class="filter-actions">
+        <button type="submit" class="button button-primary">
+            Применить
+        </button>
+
+        <a asp-page="/History/Index" class="button button-secondary">
+            Сбросить
+        </a>
+    </div>
+</form>
+
+@if (Model.Entries.Count == 0)
+{
+    <div class="empty-state">
+        <div class="empty-state-icon">✦</div>
+        <h2>Пока здесь пусто</h2>
+    </div>
+}
+else
+{
+    var groups = Model.SortDescending
+        ? Model.Entries
+            .GroupBy(entry => entry.CreatedAt.ToLocalTime().Date)
+            .OrderByDescending(group => group.Key)
+        : Model.Entries
+            .GroupBy(entry => entry.CreatedAt.ToLocalTime().Date)
+            .OrderBy(group => group.Key);
+
+    <div class="history-list">
+        @foreach (var group in groups)
+        {
+            <section class="history-day">
+                <h2 class="history-day-title">
+                    @if (group.Key == DateTime.Today)
+                    {
+                        <span>Сегодня</span>
+                    }
+                    else if (group.Key == DateTime.Today.AddDays(-1))
+                    {
+                        <span>Вчера</span>
+                    }
+                    else
+                    {
+                        <span>@group.Key.ToString("d MMMM yyyy")</span>
+                    }
+                </h2>
+
+                <div class="entry-list">
+                    @foreach (var entry in group.OrderByDescending(e => e.CreatedAt))
+                    {
+                        <a asp-page="/Entries/Details"
+                           asp-route-id="@entry.Id"
+                           class="entry-card">
+                            <div class="entry-card-content">
+                                <h3>@entry.TemplateName</h3>
+                                <p>
+                                    @entry.CreatedAt.ToLocalTime().ToString("HH:mm")
+                                </p>
+                            </div>
+
+                            <span class="entry-card-arrow">→</span>
+                        </a>
+                    }
+                </div>
+            </section>
+        }
+    </div>
+}

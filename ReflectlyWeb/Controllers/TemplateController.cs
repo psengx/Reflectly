@@ -65,4 +65,11 @@ public class TemplateController(IMediator mediator) : ControllerBase
         bool result = await mediator.Send(command);
         return result ?  Ok() : NotFound();
     }
+    [HttpPut("{id}/unarchive")]
+    public async Task<ActionResult<bool>> UnarchiveTemplate([FromRoute] Guid id)
+    {
+        UnarchiveTemplateCommand command = new() { Id = id };
+        bool result = await mediator.Send(command);
+        return result ?  Ok() : NotFound();
+    }
 }
