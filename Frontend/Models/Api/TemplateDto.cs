@@ -13,8 +13,6 @@ public class TemplateFieldDto
 {
     public Guid? Id { get; set; }
     public string Name { get; set; } = string.Empty;
-
-    // Числовое значение Domain.Models.FieldType
     public int FieldType { get; set; }
 
     public bool IsRequired { get; set; }

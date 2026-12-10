@@ -12,6 +12,8 @@ public class DetailsModel(EntryService entryService) : PageModel
     public EntryDto? Entry { get; set; }
 
     public Dictionary<Guid, string> Answers { get; set; } = [];
+    private const string CheckedSymbol = "☑";
+    private const string UncheckedSymbol = "☐";
 
     public async Task<IActionResult> OnGetAsync(Guid id)
     {
@@ -100,7 +102,8 @@ public class DetailsModel(EntryService entryService) : PageModel
                 bool done = item.TryGetProperty("done", out var doneElement)
                             && doneElement.GetBoolean();
 
-                items.Add($"{(done ? "☑" : "☐")} {text}");
+                string symbol = done ? CheckedSymbol : UncheckedSymbol;
+                items.Add($"{symbol} {text}");
             }
 
             return items.Count == 0

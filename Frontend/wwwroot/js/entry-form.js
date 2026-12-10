@@ -12,19 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let items = [];
 
         try {
-            const parsed = JSON.parse(target.value || "[]");
-
-            // Поддержка старого формата: ["Задача 1", "Задача 2"]
-            items = parsed.map(item => {
-                if (typeof item === "string") {
-                    return { text: item, done: false };
-                }
-
-                return {
-                    text: item.text || "",
-                    done: Boolean(item.done)
-                };
-            });
+            items = JSON.parse(target.value || "[]");
         } catch {
             items = [];
         }
@@ -36,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         function render() {
-            list.innerHTML = "";
+            list.replaceChildren();
 
             items.forEach((item, index) => {
                 const row = document.createElement("div");
