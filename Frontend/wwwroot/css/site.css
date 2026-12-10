@@ -21,6 +21,8 @@
   --radius-lg: 22px;
 
   --transition: 0.2s ease;
+  
+  --horizontal-padding: 32px;
 }
 
 * {
@@ -89,7 +91,7 @@ p {
   max-width: 1000px;
   flex: 1;
   margin: 0 auto;
-  padding: 48px 32px 120px;
+  padding: 48px var(--horizontal-padding) 120px;
 }
 
 /* Navigation */
@@ -101,7 +103,7 @@ p {
   left: 50%;
   display: flex;
   gap: 8px;
-  width: min(460px, calc(100% - 32px));
+  width: min(460px, calc(100% - var(--horizontal-padding)));
   padding: 8px;
   transform: translateX(-50%);
   background: var(--mantle);
@@ -222,7 +224,7 @@ p {
 
 @media (max-width: 600px) {
   .main-content {
-    padding: 32px 20px 110px;
+    padding: var(--horizontal-padding) 20px 110px;
   }
 
   h1 {
