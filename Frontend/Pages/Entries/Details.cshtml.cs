@@ -22,8 +22,19 @@ public class DetailsModel(EntryService entryService) : PageModel
         if (Entry == null)
             return NotFound();
 
-        Answers = Entry.Answers ?? [];
-
+        Answers = Entry.Answers.ToDictionary(
+            x => x.Key,
+            x => x.Value.ValueKind switch
+            {
+                JsonValueKind.String => x.Value.GetString() ?? "",
+                JsonValueKind.Array => x.Value.GetRawText(),
+                JsonValueKind.Object => x.Value.GetRawText(),
+                JsonValueKind.True => "true",
+                JsonValueKind.False => "false",
+                JsonValueKind.Null => "",
+                _ => x.Value.GetRawText()
+            });
+        
         return Page();
     }
 

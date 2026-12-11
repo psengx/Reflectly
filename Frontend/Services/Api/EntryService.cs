@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Net.Http.Json;
+using System.Text.Json;
 using Frontend.Models.Api;
 
 namespace Frontend.Services.Api;
@@ -56,7 +57,7 @@ public class EntryService(IHttpClientFactory httpClientFactory)
 
     public async Task<EntryDto?> UpdateAsync(
         Guid id,
-        Dictionary<Guid, string> answers)
+        Dictionary<Guid, JsonElement> answers)
     {
         var response = await _httpClient.PutAsJsonAsync(
             $"api/Entry/{id}",

@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Application.Behavior.Entries.Commands;
 using Application.Behavior.Entries.Queries;
 using Application.DTO;
@@ -50,7 +51,7 @@ public class EntryController(IMediator mediator) : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public async Task<ActionResult<EntryDto>> UpdateEntry([FromRoute] Guid id, [FromBody] Dictionary<Guid, string> answers)
+    public async Task<ActionResult<EntryDto>> UpdateEntry([FromRoute] Guid id, [FromBody] Dictionary<Guid, JsonElement> answers)
     {
         UpdateEntryCommand command = new()
         {

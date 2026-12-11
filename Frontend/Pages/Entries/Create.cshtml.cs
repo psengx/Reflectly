@@ -61,7 +61,7 @@ public class CreateModel(
             new EntryToCreateDto
             {
                 TemplateId = TemplateId.Value,
-                Answers = Answers
+                Answers = ConvertAnswers(SelectedTemplate.Fields)
             });
 
         return RedirectToPage("/Entries/Details", new { id = result.Id });
@@ -82,6 +82,38 @@ public class CreateModel(
             if (field.Id.HasValue && !Answers.ContainsKey(field.Id.Value))
                 Answers[field.Id.Value] = field.FieldType == 1 ? "[]" : "";
         }
+    }
+    private Dictionary<Guid, JsonElement> ConvertAnswers(
+        List<TemplateFieldDto> fields)
+    {
+        Dictionary<Guid, JsonElement> result = [];
+
+        foreach (TemplateFieldDto field in fields)
+        {
+            if (!field.Id.HasValue)
+                continue;
+
+            Answers.TryGetValue(field.Id.Value, out string? answer);
+
+            answer ??= "";
+
+            JsonElement value = field.FieldType switch
+            {
+                1 => JsonDocument.Parse(
+                    string.IsNullOrWhiteSpace(answer) ? "[]" : answer
+                ).RootElement.Clone(),
+
+                3 => JsonSerializer.SerializeToElement(
+                    bool.TryParse(answer, out bool toggle) && toggle
+                ),
+
+                _ => JsonSerializer.SerializeToElement(answer)
+            };
+
+            result[field.Id.Value] = value;
+        }
+
+        return result;
     }
 
     private void ValidateAnswers(List<TemplateFieldDto> fields)

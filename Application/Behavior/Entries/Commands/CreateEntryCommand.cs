@@ -13,7 +13,7 @@ namespace Application.Behavior.Entries.Commands;
 public class CreateEntryCommand : IRequest<EntryDto>
 {
     public Guid TemplateId { get; set; }
-    public Dictionary<Guid, string> Answers { get; set; }
+    public Dictionary<Guid, JsonElement> Answers { get; set; }
 }
 
 public class CreateEntryCommandHandler(
@@ -41,11 +41,6 @@ public class CreateEntryCommandHandler(
 
         return entryRepository.TransformEntityToDto(entry);
     }
-
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        Encoder = JavaScriptEncoder.Create(UnicodeRanges.BasicLatin, UnicodeRanges.Cyrillic)
-    };
 
     public string MakeFieldDefinitionSnapshot(TemplateEntity template)
     {
