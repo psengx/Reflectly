@@ -16,13 +16,30 @@ public class EntryRepository(ApplicationContext context) : IEntryRepository
         return entry;
     }
 
-    public async Task<List<EntryEntity>> GetAllEntriesAsync()
+    public async Task<List<EntryEntity>> GetEntriesAsync() 
     {
         return await context.Entries
             .Include(e => e.Template)
             .ToListAsync();
     }
 
+    public async Task<List<EntryEntity>> GetEntriesAsync(EntryFiltersDto filters)
+    {
+        List<EntryEntity> entries = await GetEntriesAsync();
+        IQueryable<EntryEntity> query = entries.AsQueryable();
+        if (filters.From.HasValue)
+            query = query.Where(e => DateOnly.FromDateTime(e.CreatedAt) >= filters.From);
+        if (filters.To.HasValue)
+            query = query.Where(e => DateOnly.FromDateTime(e.CreatedAt) <= filters.To);
+        if (filters.TemplateId.HasValue)
+            query = query.Where(e => e.TemplateId == filters.TemplateId);
+        query = filters.SortDescending
+            ? query.OrderByDescending(x => x.CreatedAt)
+            : query.OrderBy(x => x.CreatedAt);
+        
+        return query.ToList();
+    }
+    
     public async Task<EntryEntity?> GetEntryByIdAsync(Guid id)
     {
         return await context.Entries
