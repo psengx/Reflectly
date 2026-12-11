@@ -38,7 +38,9 @@ public class EditModel(EntryService entryService) : PageModel
         if (!ModelState.IsValid)
             return Page();
 
-        EntryDto? result = await entryService.UpdateAsync(id, Answers);
+        EntryDto? result = await entryService.UpdateAsync(
+            id,
+            ConvertAnswers());
 
         if (result == null)
             return NotFound();
@@ -52,11 +54,46 @@ public class EditModel(EntryService entryService) : PageModel
         {
             if (!Answers.ContainsKey(field.Id))
             {
-                Answers[field.Id] = Entry.Answers[field.Id];
+                Answers[field.Id] = Entry.Answers[field.Id].ValueKind switch
+                {
+                    JsonValueKind.String => Entry.Answers[field.Id].GetString() ?? "",
+                    JsonValueKind.Array => Entry.Answers[field.Id].GetRawText(),
+                    JsonValueKind.Object => Entry.Answers[field.Id].GetRawText(),
+                    JsonValueKind.True => "true",
+                    JsonValueKind.False => "false",
+                    JsonValueKind.Null => "",
+                    _ => Entry.Answers[field.Id].GetRawText()
+                };
             }
         }
     }
+    private Dictionary<Guid, JsonElement> ConvertAnswers()
+    {
+        Dictionary<Guid, JsonElement> result = [];
 
+        foreach (FieldSnapshotDto field in Entry!.Fields)
+        {
+            Answers.TryGetValue(field.Id, out string? answer);
+            answer ??= "";
+
+            JsonElement value = field.FieldType switch
+            {
+                1 => JsonDocument.Parse(
+                    string.IsNullOrWhiteSpace(answer) ? "[]" : answer
+                ).RootElement.Clone(),
+
+                3 => JsonSerializer.SerializeToElement(
+                    bool.TryParse(answer, out bool toggle) && toggle
+                ),
+
+                _ => JsonSerializer.SerializeToElement(answer)
+            };
+
+            result[field.Id] = value;
+        }
+
+        return result;
+    }
     private void ValidateAnswers()
     {
         foreach (FieldSnapshotDto field in Entry!.Fields)

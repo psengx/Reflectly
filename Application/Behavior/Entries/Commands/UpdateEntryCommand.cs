@@ -12,7 +12,7 @@ namespace Application.Behavior.Entries.Commands;
 public class UpdateEntryCommand : IRequest<EntryDto?>
 {
     public Guid Id { get; set; }
-    public Dictionary<Guid, string> Answers { get; set; }
+    public Dictionary<Guid, JsonElement> Answers { get; set; }
 }
 
 public class UpdateEntryCommandHandler(

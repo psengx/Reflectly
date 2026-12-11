@@ -1,4 +1,5 @@
 using Application.Interfaces.Repositories;
+using Application.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -16,6 +17,7 @@ public static class ServiceExtension
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<ITemplateRepository, TemplateRepository>();
         services.AddScoped<IEntryRepository, EntryRepository>();
+        services.AddScoped<MarkdownExportService>();
         return services;
     }
 
