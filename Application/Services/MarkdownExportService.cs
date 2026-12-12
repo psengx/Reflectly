@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using Application.Behavior.Export.Queries;
 using Application.DTO;
 using Application.Interfaces.Repositories;
 using Domain.Entities;
@@ -53,9 +54,10 @@ public class MarkdownExportService(IEntryRepository entryRepository)
         return sb.ToString();
     }
 
-    public string ConvertEntriesToMarkdown(IEnumerable<EntryEntity> entities)
+    public string ConvertEntriesToMarkdown(IEnumerable<EntryEntity> entities, EntryFiltersDto? filters, string? templateName = null)
     {
         StringBuilder sb = new();
+        sb.AppendLine($" # {GenerateFileName(filters, templateName)[..^3]}\n");
         foreach (EntryEntity entity in entities)
         {
             sb.AppendLine("---\n");
@@ -75,6 +77,31 @@ public class MarkdownExportService(IEntryRepository entryRepository)
             TemplateName = entity.Template.Name
         };
         return exportDto;
+    }
+
+    public string GenerateFileName(EntryFiltersDto? filters, string? templateName = null)
+    {
+        if (filters == null) return "Все записи.md";
+        StringBuilder sb = new();
+        
+        sb.Append("Записи");
+        
+        if (filters.TemplateId.HasValue)
+            sb.Append($" «{templateName}»");
+
+        if (filters.From.HasValue && filters.To.HasValue && filters.From.Value == filters.To.Value)
+        {
+            sb.Append($" от {filters.From.Value}.md");
+            return sb.ToString();
+        }
+        
+        if (filters.From.HasValue)
+            sb.Append($" после {filters.From.Value}");
+        if (filters.To.HasValue)
+            sb.Append($" до {filters.To.Value}");
+        
+        sb.Append(".md");
+        return sb.ToString();
     }
 }
 public record ChecklistItemDto(bool done, string text);

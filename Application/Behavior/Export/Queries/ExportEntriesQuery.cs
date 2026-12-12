@@ -22,9 +22,12 @@ public class ExportEntriesQueryHandler(IEntryRepository entryRepository,
         List<EntryEntity> entries = request.Filters == null ? 
             await entryRepository.GetEntriesAsync() : 
             await entryRepository.GetEntriesAsync(request.Filters);
-        string mdEntries = exportService.ConvertEntriesToMarkdown(entries);
+        
+        string? templateName = (request.Filters.TemplateId.HasValue) ? entries.First().Template.Name : null;
+        
+        string mdEntries = exportService.ConvertEntriesToMarkdown(entries, request.Filters, templateName);
         byte[] fileBytes = Encoding.UTF8.GetBytes(mdEntries);
-        string fileName = $"{entries.Count}-фильтр.md";
+        string fileName = exportService.GenerateFileName(request.Filters, templateName);
         return new FileExportDto(fileBytes, fileName);
     }
 }
