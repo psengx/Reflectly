@@ -285,6 +285,13 @@ textarea.form-control {
     display: flex;
     grid-column: 1 / -1;
     align-items: flex-end;
+    justify-content: space-between;
+}
+
+.filter-actions-apply {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: flex-end;
     gap: 8px;
 }
 
@@ -527,7 +534,7 @@ textarea.form-control {
 .toggle-control {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 5px;
     width: fit-content;
     color: var(--text);
     cursor: pointer;
@@ -675,8 +682,14 @@ textarea.form-control {
         grid-template-columns: 1fr;
     }
 
-    .filter-actions {
+    .filter-actions-apply {
         flex-wrap: wrap;
+    }
+
+    .filter-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
     }
 
     .entry-form-actions,
