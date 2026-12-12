@@ -97,6 +97,9 @@ public class CreateModel(
 
             answer ??= "";
 
+            
+            string? answer = Answers[field.Id.Value] ?? "";
+            
             JsonElement value = field.FieldType switch
             {
                 1 => JsonDocument.Parse(

@@ -73,8 +73,7 @@ public class EditModel(EntryService entryService) : PageModel
 
         foreach (FieldSnapshotDto field in Entry!.Fields)
         {
-            Answers.TryGetValue(field.Id, out string? answer);
-            answer ??= "";
+            string? answer = Answers[field.Id];
 
             JsonElement value = field.FieldType switch
             {
