@@ -13,22 +13,7 @@ public class EntryService(IHttpClientFactory httpClientFactory)
     public async Task<List<EntryDto>> GetAllAsync(
         EntryFiltersDto? filters = null)
     {
-        filters ??= new EntryFiltersDto();
-
-        List<string> query = [];
-
-        if (filters.TemplateId.HasValue)
-            query.Add($"TemplateId={filters.TemplateId}");
-
-        if (filters.From.HasValue)
-            query.Add($"From={Uri.EscapeDataString(filters.From.Value.ToString("O", CultureInfo.InvariantCulture))}");
-
-        if (filters.To.HasValue)
-            query.Add($"To={Uri.EscapeDataString(filters.To.Value.ToString("O", CultureInfo.InvariantCulture))}");
-
-        query.Add($"SortDescending={filters.SortDescending.ToString().ToLowerInvariant()}");
-
-        string url = "api/Entry?" + string.Join("&", query);
+        string url = GetOrExportUrlBuilder(filters, false);
 
         return await _httpClient.GetFromJsonAsync<List<EntryDto>>(url)
                ?? [];
@@ -78,5 +63,26 @@ public class EntryService(IHttpClientFactory httpClientFactory)
         response.EnsureSuccessStatusCode();
 
         return await response.Content.ReadFromJsonAsync<bool>();
+    }
+
+    public string GetOrExportUrlBuilder(EntryFiltersDto? filters, bool isExport)
+    {
+        filters ??= new EntryFiltersDto();
+        List<string> query = [];
+
+        if (filters.TemplateId.HasValue)
+            query.Add($"TemplateId={filters.TemplateId}");
+
+        if (filters.From.HasValue)
+            query.Add($"From={Uri.EscapeDataString(filters.From.Value.ToString("O", CultureInfo.InvariantCulture))}");
+
+        if (filters.To.HasValue)
+            query.Add($"To={Uri.EscapeDataString(filters.To.Value.ToString("O", CultureInfo.InvariantCulture))}");
+
+        query.Add($"SortDescending={filters.SortDescending.ToString().ToLowerInvariant()}");
+
+        string url = !isExport  ? "api/Entry?" : "api/Entry/export?";
+        url += string.Join("&", query);
+        return url;
     }
 }
