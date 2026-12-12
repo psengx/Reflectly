@@ -10,10 +10,18 @@
     <div>
         <h1>История</h1>
     </div>
+    <div class="entry-details-actions">
+        <a asp-page="/Entries/Create" class="button button-primary">
+            + Новая запись
+        </a>
+        <form method="get">
+            <input type="hidden" name="handler" value="Export"/>
 
-    <a asp-page="/Entries/Create" class="button button-primary">
-        + Новая запись
-    </a>
+            <button type="submit" class="button button-secondary">
+                ↖
+            </button>
+        </form>
+    </div>
 </div>
 
 <form method="get" class="history-filters">
