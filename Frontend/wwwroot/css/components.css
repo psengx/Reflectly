@@ -694,7 +694,9 @@ textarea.form-control {
 
     .entry-form-actions,
     .entry-details-actions {
-        flex-direction: column-reverse;
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
     }
 
     .entry-form-actions .button,
