@@ -1,5 +1,6 @@
 
 @page "{id:guid}"
+@using System.Globalization
 @model Frontend.Pages.Entries.DetailsModel
 
 @{
@@ -15,7 +16,7 @@
         <h1>@Model.Entry!.TemplateName</h1>
 
         <p class="page-description">
-            @Model.Entry.CreatedAt.ToLocalTime().ToString("dd MMMM yyyy, HH:mm")
+            @Model.Entry.CreatedAt.ToLocalTime().ToString("d MMMM yyyy, HH:mm", new CultureInfo("ru-RU"))
         </p>
     </div>
 </div>

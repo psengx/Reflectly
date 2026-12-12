@@ -28,9 +28,9 @@ public class EntryRepository(ApplicationContext context) : IEntryRepository
         List<EntryEntity> entries = await GetEntriesAsync();
         IQueryable<EntryEntity> query = entries.AsQueryable();
         if (filters.From.HasValue)
-            query = query.Where(e => DateOnly.FromDateTime(e.CreatedAt) >= filters.From);
+            query = query.Where(e => DateOnly.FromDateTime(e.CreatedAt.ToLocalTime()) >= filters.From);
         if (filters.To.HasValue)
-            query = query.Where(e => DateOnly.FromDateTime(e.CreatedAt) <= filters.To);
+            query = query.Where(e => DateOnly.FromDateTime(e.CreatedAt.ToLocalTime()) <= filters.To);
         if (filters.TemplateId.HasValue)
             query = query.Where(e => e.TemplateId == filters.TemplateId);
         query = filters.SortDescending

@@ -72,7 +72,7 @@ public class MarkdownExportService(IEntryRepository entryRepository)
         EntryExportDto exportDto = new()
         {
             Answers = JsonSerializer.Deserialize<Dictionary<Guid, JsonElement>>(entity.Answers, entryRepository.JsonOptions()) ?? [],
-            CreatedAt = entity.CreatedAt.ToString("yyyy-MM-dd HH:mm"),
+            CreatedAt = entity.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm"),
             Fields = JsonSerializer.Deserialize<List<FieldSnapshotDto>>(entity.FieldDefinitionSnapshot, entryRepository.JsonOptions()) ?? [],
             TemplateName = entity.Template.Name
         };

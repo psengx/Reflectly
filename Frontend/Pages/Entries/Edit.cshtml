@@ -1,5 +1,6 @@
 
 @page "{id:guid}"
+@using System.Globalization
 @model Frontend.Pages.Entries.EditModel
 
 @{
@@ -25,7 +26,7 @@
             <span class="entry-form-label">Шаблон</span>
             <h2>@Model.Entry.TemplateName</h2>
             <p class="field-hint">
-                Запись от @Model.Entry.CreatedAt.ToLocalTime().ToString("d MMMM yyyy, HH:mm")
+                Запись от @Model.Entry.CreatedAt.ToLocalTime().ToString("d MMMM yyyy, HH:mm", new CultureInfo("ru-RU"))
             </p>
         </div>
 
