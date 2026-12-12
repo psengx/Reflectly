@@ -77,11 +77,11 @@ public class EditModel(EntryService entryService) : PageModel
 
             JsonElement value = field.FieldType switch
             {
-                1 => JsonDocument.Parse(
+                FieldType.Checklist => JsonDocument.Parse(
                     string.IsNullOrWhiteSpace(answer) ? "[]" : answer
                 ).RootElement.Clone(),
 
-                3 => JsonSerializer.SerializeToElement(
+                FieldType.Toggle => JsonSerializer.SerializeToElement(
                     bool.TryParse(answer, out bool toggle) && toggle
                 ),
 
@@ -104,7 +104,7 @@ public class EditModel(EntryService entryService) : PageModel
 
             bool isEmpty = string.IsNullOrWhiteSpace(answer);
 
-            if (field.FieldType == 1 && !isEmpty)
+            if (field.FieldType == FieldType.Checklist && !isEmpty)
             {
                 try
                 {

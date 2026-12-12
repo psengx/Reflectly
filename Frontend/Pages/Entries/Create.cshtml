@@ -1,5 +1,6 @@
 
 @page
+@using Frontend.Models.Api
 @model Frontend.Pages.Entries.CreateModel
 
 @{
@@ -80,7 +81,7 @@ else
 
                 @switch (field.FieldType)
                 {
-                    case 0:
+                    case FieldType.Text:
                         <textarea id="@inputId"
                                   name="Answers[@fieldId]"
                                   class="form-control"
@@ -89,7 +90,7 @@ else
                                   required="@field.IsRequired">@answer</textarea>
                         break;
 
-                    case 1:
+                    case FieldType.Checklist:
                         <div class="checklist-options" data-checklist
                              data-target="@inputId">
 
@@ -115,7 +116,7 @@ else
                         </div>
                         break;
 
-                    case 2:
+                    case FieldType.DateTime:
                         <input type="datetime-local"
                                id="@inputId"
                                name="Answers[@fieldId]"
@@ -124,7 +125,7 @@ else
                                required="@field.IsRequired" />
                         break;
 
-                    case 3:
+                    case FieldType.Toggle:
                         <label class="toggle-control">
                             <input type="checkbox"
                                    data-toggle
@@ -139,7 +140,7 @@ else
                                value="@(string.IsNullOrWhiteSpace(answer) ? "false" : answer)" />
                         break;
 
-                    case 4:
+                    case FieldType.Select:
                         <select id="@inputId"
                                 name="Answers[@fieldId]"
                                 class="form-control"

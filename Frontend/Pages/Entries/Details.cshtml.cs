@@ -71,23 +71,14 @@ public class DetailsModel(EntryService entryService) : PageModel
 
         return field.FieldType switch
         {
-            // Text
-            0 => answer,
-
-            // Checklist
-            1 => FormatChecklist(answer),
-
-            // DateTime
-            2 => FormatDateTime(answer),
-
-            // Toggle
-            3 => answer.ToLowerInvariant() == "true"
+            FieldType.Checklist => FormatChecklist(answer),
+            
+            FieldType.DateTime => FormatDateTime(answer),
+            
+            FieldType.Toggle => answer.ToLowerInvariant() == "true"
                 ? "Да"
                 : "Нет",
-
-            // Select
-            4 => answer,
-
+            
             _ => answer
         };
     }

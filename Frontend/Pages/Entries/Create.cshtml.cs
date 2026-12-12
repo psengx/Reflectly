@@ -80,7 +80,7 @@ public class CreateModel(
         foreach (TemplateFieldDto field in fields)
         {
             if (field.Id.HasValue && !Answers.ContainsKey(field.Id.Value))
-                Answers[field.Id.Value] = field.FieldType == 1 ? "[]" : "";
+                Answers[field.Id.Value] = field.FieldType == FieldType.Checklist ? "[]" : "";
         }
     }
     private Dictionary<Guid, JsonElement> ConvertAnswers(
@@ -97,11 +97,11 @@ public class CreateModel(
             
             JsonElement value = field.FieldType switch
             {
-                1 => JsonDocument.Parse(
+                FieldType.Checklist => JsonDocument.Parse(
                     string.IsNullOrWhiteSpace(answer) ? "[]" : answer
                 ).RootElement.Clone(),
 
-                3 => JsonSerializer.SerializeToElement(
+                FieldType.Toggle => JsonSerializer.SerializeToElement(
                     bool.TryParse(answer, out bool toggle) && toggle
                 ),
 
@@ -121,11 +121,11 @@ public class CreateModel(
             if (!field.Id.HasValue || !field.IsRequired)
                 continue;
 
-            Answers.TryGetValue(field.Id.Value, out string? answer);
+            string? answer = Answers[field.Id.Value];
 
             bool isEmpty = string.IsNullOrWhiteSpace(answer);
 
-            if (field.FieldType == 1 && !isEmpty)
+            if (field.FieldType == FieldType.Checklist && !isEmpty)
             {
                 try
                 {
