@@ -79,4 +79,12 @@
             Удалить
         </button>
     </form>
+    <form method="get">
+        <input type="hidden" name="handler" value="Export"/>
+        <input type="hidden" name="id" value="@Model.Entry.Id"/>
+
+        <button type="submit" class="button button-secondary">
+            ↖
+        </button>
+    </form>
 </div>

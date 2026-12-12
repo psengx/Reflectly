@@ -53,6 +53,14 @@ public class DetailsModel(EntryService entryService) : PageModel
         return RedirectToPage("/History/Index");
     }
 
+    public async Task<IActionResult> OnGetExportAsync(Guid id)
+    {
+        FileExportDto? result =  await entryService.ExportAsync(id);
+        if (result == null) return NotFound();
+        
+        return File(result.FileBytes, result.ContentType, result.FileName);
+    }
+
     public string FormatAnswer(FieldSnapshotDto field)
     {
         if (!Answers.TryGetValue(field.Id, out string? answer) ||
