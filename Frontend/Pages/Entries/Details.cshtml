@@ -1,9 +1,11 @@
 
 @page "{id:guid}"
+@using System.Globalization
 @model Frontend.Pages.Entries.DetailsModel
 
 @{
     ViewData["Title"] = "Запись";
+    string answer;
 }
 
 <div class="page-header">
@@ -15,7 +17,7 @@
         <h1>@Model.Entry!.TemplateName</h1>
 
         <p class="page-description">
-            @Model.Entry.CreatedAt.ToLocalTime().ToString("dd MMMM yyyy, HH:mm")
+            @Model.Entry.CreatedAt.ToLocalTime().ToString("d MMMM yyyy, HH:mm", new CultureInfo("ru-RU"))
         </p>
     </div>
 </div>
@@ -25,39 +27,35 @@
     {
         <section class="entry-detail-field">
             <h3>@field.Name</h3>
-
-            @if (field.FieldType == 0)
+            
+            @switch (field.FieldType)
             {
-                <p class="entry-detail-answer text-answer">
-                    @Model.FormatAnswer(field)
-                </p>
-            }
-            else if (field.FieldType == 1)
-            {
-                var answer = Model.FormatAnswer(field);
-
-                <p class="entry-detail-answer checklist-details">@answer</p>
-            }
-            else if (field.FieldType == 2)
-            {
-                <p class="entry-detail-answer">
-                    @Model.FormatAnswer(field)
-                </p>
-            }
-            else if (field.FieldType == 3)
-            {
-                var answer = Model.FormatAnswer(field);
-                bool isTrue = answer == "Да";
-
-                <span class="toggle-result @(isTrue ? "toggle-result-active" : "")">
-                    @answer
-                </span>
-            }
-            else if (field.FieldType == 4)
-            {
-                <p class="entry-detail-answer">
-                    @Model.FormatAnswer(field)
-                </p>
+                case FieldType.Text:
+                    <p class="entry-detail-answer text-answer">
+                        @Model.FormatAnswer(field)
+                    </p>
+                break;
+                case FieldType.Checklist:
+                    answer = Model.FormatAnswer(field);
+                    <p class="entry-detail-answer checklist-details">@answer</p> 
+                break;
+                case FieldType.DateTime:
+                    <p class="entry-detail-answer">
+                        @Model.FormatAnswer(field)
+                    </p>
+                break;
+                case FieldType.Toggle:
+                    answer = Model.FormatAnswer(field);
+                    bool isTrue = answer == "Да";
+                    <span class="toggle-result @(isTrue ? "toggle-result-active" : "")">
+                        @answer
+                    </span> 
+                break;
+                case FieldType.Select:
+                    <p class="entry-detail-answer">
+                        @Model.FormatAnswer(field)
+                    </p>
+                break; 
             }
         </section>
     }
@@ -77,6 +75,14 @@
 
         <button type="submit" class="button button-danger">
             Удалить
+        </button>
+    </form>
+    <form method="get">
+        <input type="hidden" name="handler" value="Export"/>
+        <input type="hidden" name="id" value="@Model.Entry.Id"/>
+
+        <button type="submit" class="button button-secondary">
+            ↖
         </button>
     </form>
 </div>

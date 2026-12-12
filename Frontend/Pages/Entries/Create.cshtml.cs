@@ -61,7 +61,7 @@ public class CreateModel(
             new EntryToCreateDto
             {
                 TemplateId = TemplateId.Value,
-                Answers = Answers
+                Answers = ConvertAnswers(SelectedTemplate.Fields)
             });
 
         return RedirectToPage("/Entries/Details", new { id = result.Id });
@@ -80,8 +80,38 @@ public class CreateModel(
         foreach (TemplateFieldDto field in fields)
         {
             if (field.Id.HasValue && !Answers.ContainsKey(field.Id.Value))
-                Answers[field.Id.Value] = field.FieldType == 1 ? "[]" : "";
+                Answers[field.Id.Value] = field.FieldType == FieldType.Checklist ? "[]" : "";
         }
+    }
+    private Dictionary<Guid, JsonElement> ConvertAnswers(
+        List<TemplateFieldDto> fields)
+    {
+        Dictionary<Guid, JsonElement> result = [];
+
+        foreach (TemplateFieldDto field in fields)
+        {
+            if (!field.Id.HasValue)
+                continue;
+            
+            string? answer = Answers[field.Id.Value] ?? "";
+            
+            JsonElement value = field.FieldType switch
+            {
+                FieldType.Checklist => JsonDocument.Parse(
+                    string.IsNullOrWhiteSpace(answer) ? "[]" : answer
+                ).RootElement.Clone(),
+
+                FieldType.Toggle => JsonSerializer.SerializeToElement(
+                    bool.TryParse(answer, out bool toggle) && toggle
+                ),
+
+                _ => JsonSerializer.SerializeToElement(answer)
+            };
+
+            result[field.Id.Value] = value;
+        }
+
+        return result;
     }
 
     private void ValidateAnswers(List<TemplateFieldDto> fields)
@@ -91,11 +121,11 @@ public class CreateModel(
             if (!field.Id.HasValue || !field.IsRequired)
                 continue;
 
-            Answers.TryGetValue(field.Id.Value, out string? answer);
+            string? answer = Answers[field.Id.Value];
 
             bool isEmpty = string.IsNullOrWhiteSpace(answer);
 
-            if (field.FieldType == 1 && !isEmpty)
+            if (field.FieldType == FieldType.Checklist && !isEmpty)
             {
                 try
                 {

@@ -47,3 +47,26 @@ function confirmArchive(event, form) {
         "Архивирование шаблона"
     );
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+    const checkbox = document.getElementById('isToday');
+    const beforeInput = document.getElementById('before');
+    const afterInput = document.getElementById('after');
+    if (checkbox && beforeInput && afterInput) {
+        checkbox.addEventListener('change', function () {
+            if (this.checked) {
+                const now = new Date();
+                const year = now.getFullYear();
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const day = String(now.getDate()).padStart(2, '0');
+                const today = `${year}-${month}-${day}`;
+
+                beforeInput.value = today;
+                afterInput.value = today;
+            } else {
+                document.getElementById("before").value = null;
+                document.getElementById("after").value = null;
+            }
+        });
+    }
+});

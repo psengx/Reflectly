@@ -1,5 +1,6 @@
 
 @page "{id:guid}"
+@using System.Globalization
 @model Frontend.Pages.Entries.EditModel
 
 @{
@@ -25,7 +26,7 @@
             <span class="entry-form-label">Шаблон</span>
             <h2>@Model.Entry.TemplateName</h2>
             <p class="field-hint">
-                Запись от @Model.Entry.CreatedAt.ToLocalTime().ToString("d MMMM yyyy, HH:mm")
+                Запись от @Model.Entry.CreatedAt.ToLocalTime().ToString("d MMMM yyyy, HH:mm", new CultureInfo("ru-RU"))
             </p>
         </div>
 
@@ -53,7 +54,7 @@
 
                 @switch (field.FieldType)
                 {
-                    case 0:
+                    case FieldType.Text:
                         <textarea id="@inputId"
                                   name="Answers[@fieldId]"
                                   class="form-control"
@@ -61,7 +62,7 @@
                                   required="@field.IsRequired">@answer</textarea>
                         break;
 
-                    case 1:
+                    case FieldType.Checklist:
                         <div class="checklist-options" data-checklist
                              data-target="@inputId">
 
@@ -87,7 +88,7 @@
                         </div>
                         break;
 
-                    case 2:
+                    case FieldType.DateTime:
                         <input type="datetime-local"
                                id="@inputId"
                                name="Answers[@fieldId]"
@@ -96,7 +97,7 @@
                                required="@field.IsRequired" />
                         break;
 
-                    case 3:
+                    case FieldType.Toggle:
                         <label class="toggle-control">
                             <input type="checkbox"
                                    data-toggle
@@ -111,7 +112,7 @@
                                value="@(string.IsNullOrWhiteSpace(answer) ? "false" : answer)" />
                         break;
 
-                    case 4:
+                    case FieldType.Select:
                         <select id="@inputId"
                                 name="Answers[@fieldId]"
                                 class="form-control"

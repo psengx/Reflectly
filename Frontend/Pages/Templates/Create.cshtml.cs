@@ -18,7 +18,7 @@ public class CreateModel(TemplateService templateService) : PageModel
     {
         Fields.Add(new TemplateFieldInputModel
         {
-            FieldType = 0,
+            FieldType = FieldType.Text,
             Order = 0
         });
     }

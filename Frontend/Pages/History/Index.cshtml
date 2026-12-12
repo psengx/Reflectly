@@ -10,10 +10,18 @@
     <div>
         <h1>История</h1>
     </div>
+    <div class="entry-details-actions">
+        <a asp-page="/Entries/Create" class="button button-primary">
+            + Новая запись
+        </a>
+        <form method="get">
+            <input type="hidden" name="handler" value="Export"/>
 
-    <a asp-page="/Entries/Create" class="button button-primary">
-        + Новая запись
-    </a>
+            <button type="submit" class="button button-secondary">
+                ↖
+            </button>
+        </form>
+    </div>
 </div>
 
 <form method="get" class="history-filters">
@@ -30,12 +38,12 @@
 
     <div class="filter-field">
         <label asp-for="From">После</label>
-        <input asp-for="From" type="date" />
+        <input asp-for="From" type="date" id="after"/>
     </div>
 
     <div class="filter-field">
         <label asp-for="To">До</label>
-        <input asp-for="To" type="date" />
+        <input asp-for="To" type="date"  id="before"/>
     </div>
 
     <div class="filter-field">
@@ -47,13 +55,19 @@
     </div>
 
     <div class="filter-actions">
-        <button type="submit" class="button button-primary">
-            Применить
-        </button>
+        <div class="filter-actions-apply">
+            <button type="submit" class="button button-primary">
+                Применить
+            </button>
 
-        <a asp-page="/History/Index" class="button button-secondary">
-            Сбросить
-        </a>
+            <a asp-page="/History/Index" class="button button-secondary">
+                Сбросить
+            </a>
+        </div>
+        <label class="toggle-control">
+            <input type="checkbox" id="isToday"/>
+            <span>За сегодня</span>
+        </label>
     </div>
 </form>
 

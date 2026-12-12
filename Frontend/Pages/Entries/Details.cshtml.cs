@@ -22,8 +22,19 @@ public class DetailsModel(EntryService entryService) : PageModel
         if (Entry == null)
             return NotFound();
 
-        Answers = Entry.Answers ?? [];
-
+        Answers = Entry.Answers.ToDictionary(
+            x => x.Key,
+            x => x.Value.ValueKind switch
+            {
+                JsonValueKind.String => x.Value.GetString() ?? "",
+                JsonValueKind.Array => x.Value.GetRawText(),
+                JsonValueKind.Object => x.Value.GetRawText(),
+                JsonValueKind.True => "true",
+                JsonValueKind.False => "false",
+                JsonValueKind.Null => "",
+                _ => x.Value.GetRawText()
+            });
+        
         return Page();
     }
 
@@ -42,6 +53,14 @@ public class DetailsModel(EntryService entryService) : PageModel
         return RedirectToPage("/History/Index");
     }
 
+    public async Task<IActionResult> OnGetExportAsync(Guid id)
+    {
+        FileExportDto? result =  await entryService.ExportAsync(id);
+        if (result == null) return NotFound();
+        
+        return File(result.FileBytes, result.ContentType, result.FileName);
+    }
+
     public string FormatAnswer(FieldSnapshotDto field)
     {
         if (!Answers.TryGetValue(field.Id, out string? answer) ||
@@ -52,23 +71,14 @@ public class DetailsModel(EntryService entryService) : PageModel
 
         return field.FieldType switch
         {
-            // Text
-            0 => answer,
-
-            // Checklist
-            1 => FormatChecklist(answer),
-
-            // DateTime
-            2 => FormatDateTime(answer),
-
-            // Toggle
-            3 => answer.ToLowerInvariant() == "true"
+            FieldType.Checklist => FormatChecklist(answer),
+            
+            FieldType.DateTime => FormatDateTime(answer),
+            
+            FieldType.Toggle => answer.ToLowerInvariant() == "true"
                 ? "Да"
                 : "Нет",
-
-            // Select
-            4 => answer,
-
+            
             _ => answer
         };
     }

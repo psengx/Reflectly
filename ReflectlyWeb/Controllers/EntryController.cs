@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Application.Behavior.Entries.Commands;
 using Application.Behavior.Entries.Queries;
 using Application.DTO;
@@ -28,15 +29,9 @@ public class EntryController(IMediator mediator) : ControllerBase
     }
 
     [HttpGet]
-    public async Task<List<EntryDto>> GetAllEntries([FromQuery] EntryFiltersDto filters)
+    public async Task<List<EntryDto>> GetEntries([FromQuery] EntryFiltersDto filters)
     {
-        GetAllEntriesQuery query = new()
-        {
-            From =  filters.From, 
-            To = filters.To, 
-            TemplateId = filters.TemplateId, 
-            SortDescending = filters.SortDescending
-        };
+        GetEntriesQuery query = new() { Filters = filters };
         List<EntryDto> result = await mediator.Send(query);
         return result.Adapt<List<EntryDto>>();
     }
@@ -50,7 +45,7 @@ public class EntryController(IMediator mediator) : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public async Task<ActionResult<EntryDto>> UpdateEntry([FromRoute] Guid id, [FromBody] Dictionary<Guid, string> answers)
+    public async Task<ActionResult<EntryDto>> UpdateEntry([FromRoute] Guid id, [FromBody] Dictionary<Guid, JsonElement> answers)
     {
         UpdateEntryCommand command = new()
         {

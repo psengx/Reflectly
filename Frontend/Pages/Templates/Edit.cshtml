@@ -24,12 +24,6 @@
     <div class="form-section">
         <div class="section-header">
             <h2>Поля шаблона</h2>
-
-            <button type="button"
-                    class="btn btn-secondary"
-                    id="add-field">
-                + Добавить поле
-            </button>
         </div>
 
         <div id="fields-container">
@@ -56,16 +50,16 @@
                     <div class="form-group">
                         <label>Тип поля</label>
                         <select name="Fields[@i].FieldType" class="form-control field-type">
-                            <option value="0" selected="@(Model.Fields[i].FieldType == 0)">Текст</option>
-                            <option value="1" selected="@(Model.Fields[i].FieldType == 1)">Список задач</option>
-                            <option value="2" selected="@(Model.Fields[i].FieldType == 2)">Дата и время</option>
-                            <option value="3" selected="@(Model.Fields[i].FieldType == 3)">Переключатель</option>
-                            <option value="4" selected="@(Model.Fields[i].FieldType == 4)">Выбор варианта</option>
+                            <option value="0" selected="@(Model.Fields[i].FieldType == FieldType.Text)">Текст</option>
+                            <option value="1" selected="@(Model.Fields[i].FieldType == FieldType.Checklist)">Список задач</option>
+                            <option value="2" selected="@(Model.Fields[i].FieldType == FieldType.DateTime)">Дата и время</option>
+                            <option value="3" selected="@(Model.Fields[i].FieldType == FieldType.Toggle)">Переключатель</option>
+                            <option value="4" selected="@(Model.Fields[i].FieldType == FieldType.Select)">Выбор варианта</option>
                         </select>
                     </div>
 
                     <div class="form-group settings-group"
-                         hidden="@(Model.Fields[i].FieldType != 4)">
+                         hidden="@(Model.Fields[i].FieldType != FieldType.Select)">
                         <label>Варианты ответа</label>
                         <textarea name="Fields[@i].Settings"
                                   class="form-control field-settings"
@@ -85,6 +79,11 @@
                 </div>
             }
         </div>
+        <button type="button"
+                class="btn btn-secondary"
+                id="add-field">
+            + Добавить поле
+        </button>
     </div>
 
     <div asp-validation-summary="All" class="validation-error"></div>

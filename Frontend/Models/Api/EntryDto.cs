@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace Frontend.Models.Api;
 
 public class EntryDto
@@ -6,13 +8,13 @@ public class EntryDto
     public string TemplateName { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; }
     public List<FieldSnapshotDto> Fields { get; set; } = [];
-    public Dictionary<Guid, string> Answers { get; set; } = [];
+    public Dictionary<Guid, JsonElement> Answers { get; set; } = [];
 }
 
 public class EntryToCreateDto
 {
     public Guid TemplateId { get; set; }
-    public Dictionary<Guid, string> Answers { get; set; } = [];
+    public Dictionary<Guid, JsonElement> Answers { get; set; } = [];
 }
 
 public class EntryFiltersDto
