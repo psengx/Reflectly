@@ -27,18 +27,29 @@ public class IndexModel(
     public async Task OnGetAsync()
     {
         Templates = await templateService.GetAllAsync();
-
-        Entries = await entryService.GetAllAsync(new EntryFiltersDto
+        Filters = new EntryFiltersDto()
         {
             TemplateId = TemplateId,
             From = From,
             To = To,
             SortDescending = SortDescending
-        });
+        };
+        Entries = await entryService.GetAllAsync(Filters);
     }
 
     public async Task<IActionResult> OnPostResetAsync()
     {
         return RedirectToPage();
     }
+
+    public async Task<IActionResult> OnGetExportAsync()
+    {
+        FileExportDto? result = await entryService.ExportAsync(Filters);
+        if (result == null) return NotFound();
+
+        return File(result.FileBytes, result.ContentType, result.FileName);
+    }
+    
+    [BindProperty(SupportsGet = true)]
+    public static EntryFiltersDto? Filters { get; set; }
 }
