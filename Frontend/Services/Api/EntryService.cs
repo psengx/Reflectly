@@ -64,6 +64,36 @@ public class EntryService(IHttpClientFactory httpClientFactory)
 
         return await response.Content.ReadFromJsonAsync<bool>();
     }
+    
+    public async Task<FileExportDto?> ExportAsync(Guid id)
+    {
+        var response = await _httpClient.GetAsync($"api/Entry/{id}/export");
+        
+        if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+            return null;
+
+        response.EnsureSuccessStatusCode();
+        var content = await response.Content.ReadAsByteArrayAsync();
+
+        var fileName = response.Content.Headers.ContentDisposition?.FileNameStar;
+
+        return new(content, fileName);
+    }
+    public async Task<FileExportDto?> ExportAsync(EntryFiltersDto? filters)
+    {
+        string url = GetOrExportUrlBuilder(filters, true);
+        var response = await _httpClient.GetAsync(url);
+        
+        if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+            return null;
+
+        response.EnsureSuccessStatusCode();
+        var content = await response.Content.ReadAsByteArrayAsync();
+
+        var fileName = response.Content.Headers.ContentDisposition?.FileNameStar;
+
+        return new(content, fileName);
+    }
 
     public string GetOrExportUrlBuilder(EntryFiltersDto? filters, bool isExport)
     {
