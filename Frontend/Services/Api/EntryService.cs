@@ -111,7 +111,7 @@ public class EntryService(IHttpClientFactory httpClientFactory)
 
         query.Add($"SortDescending={filters.SortDescending.ToString().ToLowerInvariant()}");
 
-        string url = !isExport  ? "api/Entry?" : "api/Entry/export?";
+        string url = isExport  ? "api/Entry/export?" : "api/Entry?";
         url += string.Join("&", query);
         return url;
     }

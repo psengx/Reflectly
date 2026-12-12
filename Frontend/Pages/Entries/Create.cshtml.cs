@@ -92,11 +92,6 @@ public class CreateModel(
         {
             if (!field.Id.HasValue)
                 continue;
-
-            Answers.TryGetValue(field.Id.Value, out string? answer);
-
-            answer ??= "";
-
             
             string? answer = Answers[field.Id.Value] ?? "";
             
