@@ -78,6 +78,10 @@
     background: rgba(243, 139, 168, 0.2);
 }
 
+#main-create-button {
+    width: 100%;
+}
+
 /* General components */
 
 .card {
