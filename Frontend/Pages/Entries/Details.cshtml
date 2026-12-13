@@ -1,0 +1,88 @@
+
+@page "{id:guid}"
+@using System.Globalization
+@model Frontend.Pages.Entries.DetailsModel
+
+@{
+    ViewData["Title"] = "Запись";
+    string answer;
+}
+
+<div class="page-header">
+    <div>
+        <a asp-page="/History/Index" class="back-link">
+            ← История
+        </a>
+
+        <h1>@Model.Entry!.TemplateName</h1>
+
+        <p class="page-description">
+            @Model.Entry.CreatedAt.ToLocalTime().ToString("d MMMM yyyy, HH:mm", new CultureInfo("ru-RU"))
+        </p>
+    </div>
+</div>
+
+<div class="entry-details">
+    @foreach (FieldSnapshotDto field in Model.Entry.Fields.OrderBy(f => f.Order))
+    {
+        <section class="entry-detail-field">
+            <h3>@field.Name</h3>
+            
+            @switch (field.FieldType)
+            {
+                case FieldType.Text:
+                    <p class="entry-detail-answer text-answer">
+                        @Model.FormatAnswer(field)
+                    </p>
+                break;
+                case FieldType.Checklist:
+                    answer = Model.FormatAnswer(field);
+                    <p class="entry-detail-answer checklist-details">@answer</p> 
+                break;
+                case FieldType.DateTime:
+                    <p class="entry-detail-answer">
+                        @Model.FormatAnswer(field)
+                    </p>
+                break;
+                case FieldType.Toggle:
+                    answer = Model.FormatAnswer(field);
+                    bool isTrue = answer == "Да";
+                    <span class="toggle-result @(isTrue ? "toggle-result-active" : "")">
+                        @answer
+                    </span> 
+                break;
+                case FieldType.Select:
+                    <p class="entry-detail-answer">
+                        @Model.FormatAnswer(field)
+                    </p>
+                break; 
+            }
+        </section>
+    }
+</div>
+
+<div class="entry-details-actions">
+    <a asp-page="/Entries/Edit"
+       asp-route-id="@Model.Entry.Id"
+       class="button button-primary">
+        Редактировать
+    </a>
+
+    <form method="post"
+          asp-page-handler="Delete"
+          asp-route-id="@Model.Entry.Id"
+          onsubmit="return confirmDelete(event, this);">
+
+        <button type="submit" class="button button-danger">
+            Удалить
+        </button>
+    </form>
+    <form method="get">
+        <input type="hidden" name="handler" value="Export"/>
+        <input type="hidden" name="id" value="@Model.Entry.Id"/>
+
+        <button type="submit" class="button button-secondary">
+            ↖
+        </button>
+    </form>
+</div>

@@ -1,6 +1,9 @@
+using Application.Interfaces.Repositories;
+using Application.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Persistence.Repositories;
 
 namespace Persistence;
 
@@ -11,7 +14,10 @@ public static class ServiceExtension
         services.AddDbContext<ApplicationContext>(options =>
             options.UseNpgsql(configuration.GetSection("ConnectionStrings").GetSection("PostgreSql").Value)
         );
-
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<ITemplateRepository, TemplateRepository>();
+        services.AddScoped<IEntryRepository, EntryRepository>();
+        services.AddScoped<MarkdownExportService>();
         return services;
     }
 
