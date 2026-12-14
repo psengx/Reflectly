@@ -1,0 +1,83 @@
+﻿
+services:
+  postgres:
+    image: postgres:15
+    container_name: reflectly-postgres
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Moscow
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  reflectly-web:
+    image: reflectly-web
+    container_name: reflectly-backend
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: ReflectlyWeb/Dockerfile
+    develop:
+      watch:
+        - action: rebuild
+          path: ./ReflectlyWeb
+          ignore:
+            - bin/
+            - obj/
+        - action: rebuild
+          path: ./Application
+          ignore:
+            - bin/
+            - obj/
+        - action: rebuild
+          path: ./Domain
+          ignore:
+            - bin/
+            - obj/
+        - action: rebuild
+          path: ./Persistence
+          ignore:
+            - bin/
+            - obj/
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      TZ: Europe/Moscow
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__PostgreSql: "Host=postgres;Port=5432;Database=postgres;Username=postgres;Password=admin"
+      
+
+  frontend:
+    image: reflectly-frontend
+    container_name: reflectly-frontend
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: Frontend/Dockerfile
+    develop:
+      watch:
+        - action: rebuild
+          path: ./Frontend
+          ignore:
+            - bin/
+            - obj/
+    depends_on:
+      - reflectly-web
+    environment:
+      TZ: Europe/Moscow
+      ASPNETCORE_HTTP_PORTS: 8080
+      ApiSettings__BaseUrl: "http://reflectly-web:8080/"
+    ports:
+      - "3000:8080"
+
+volumes:
+  postgres_data:
